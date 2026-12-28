@@ -39,6 +39,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ms .mp{position:absolute;z-index:40;top:100%;left:0;margin-top:3px;background:#fff;border:1px solid #c9d0db;border-radius:8px;box-shadow:0 6px 20px rgba(20,30,50,.15);padding:6px;min-width:290px;max-height:320px;overflow:auto}
 .ms .mp label{display:flex;flex-direction:row;gap:7px;align-items:center;font-size:13px;color:var(--ink);font-weight:400;padding:3px 6px;border-radius:5px;cursor:pointer}
 .ms .mp label:hover{background:#eef3fc}
+.ms .mp .msq{position:sticky;top:0;z-index:1;display:block;width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:6px 9px;margin:0 0 5px;border:1px solid #c9d0db;border-radius:7px;background:#fff;color:var(--ink);box-shadow:0 -6px 0 6px #fff}.ms .mp .msq:focus{outline:2px solid #4a7bc4;outline-offset:-1px}.ms .mp .msn{padding:6px;font-size:13px}html.dark .ms .mp .msq{background:#0f141c;color:#e6e9ef;border-color:#3a4252;box-shadow:0 -6px 0 6px #171d27}
 .fr{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end;margin:0 0 10px;padding:8px 10px;background:var(--soft);border-radius:8px}
 .fr label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--mut);font-weight:500}
 .fr select{font:inherit;font-size:13px;padding:5px 7px;border:1px solid #c9d0db;border-radius:7px;background:#fff;color:var(--ink);min-width:96px}
@@ -423,9 +424,13 @@ function combo(id,labels,bars,lines,after,dr,opt){opt=opt||{};
     y:{position:'left',stacked:!!opt.stack,min:yr?yr.min:0,max:ax.lmax,ticks:{color:C.mut,stepSize:ax.st,callback:v=>f(v)},grid:{color:C.grid},border:{display:false},title:{display:true,text:'Số lượng',color:C.mut}},
     y1:{position:'right',min:ax.rmin,max:ax.rmax,ticks:{color:C.mut,stepSize:ax.rs,callback:v=>{v=Math.abs(v)<1e-9?0:v;/* tránh hiện "-0,0%" */return opt.fine?f(v,ax.rs<.1?2:ax.rs<1?1:0)+'%':f(v,ax.rs<1?1:0)+'%'}},grid:{display:false},border:{display:false},title:{display:true,text:opt.y1t||'Tỷ lệ (%)',color:C.mut}}}}}));const chN=charts[charts.length-1];chN.$o={bars,lines,ax,fs,fine:opt.fine,nn:opt.nn};fitBars(chN);optR(chN)}
 /* ---------- bộ lọc ---------- */
+/* tìm tên đơn vị trong ô chọn: không phân biệt hoa/thường, có dấu/không dấu; MSQ giữ chữ đang gõ khi trang vẽ lại */
+let MSQ='',MSK=null;const vnorm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().trim();
+function msFilter(d){const w=vnorm(MSQ).split(/\s+/).filter(Boolean);let n=0;d.querySelectorAll('.mp label').forEach(l=>{const x=vnorm(l.textContent),ok=w.every(q=>x.includes(q));l.style.display=ok?'':'none';n+=ok});const e=d.querySelector('.msn');if(e)e.style.display=n?'none':'block'}
+document.addEventListener('input',e=>{const t=e.target;if(t.classList&&t.classList.contains('msq')){MSQ=t.value;msFilter(t.closest('details.ms'))}});
 function msel(g,lv,opts){const sel=S[g][lv],k=g+'.'+lv,dup=n=>opts.filter(o=>o.n===n).length>1;
  const lab=sel.length?(sel.length===1?D.nodes[sel[0]].n:sel.length+' đã chọn'):'Tất cả';
- return `<details class="ms ${sel.length?'act':''}" data-k="${k}" ${S.open===k?'open':''}><summary>${lab}</summary><div class="mp">${opts.map(n=>`<label><input type="checkbox" data-ms="${k}" value="${n.id}" ${sel.includes(n.id)?'checked':''}>${n.n}${dup(n.n)?' ('+D.nodes[n.p].n+')':''}</label>`).join('')||'<span class="cap">Không có đơn vị</span>'}</div></details>`}
+ return `<details class="ms ${sel.length?'act':''}" data-k="${k}" ${S.open===k?'open':''}><summary>${lab}</summary><div class="mp">${opts.length?'<input type="text" class="msq" placeholder="Tìm đơn vị" aria-label="Tìm đơn vị" autocomplete="off" spellcheck="false"><span class="cap msn" style="display:none">Không tìm thấy đơn vị</span>':''}${opts.map(n=>`<label><input type="checkbox" data-ms="${k}" value="${n.id}" ${sel.includes(n.id)?'checked':''}>${n.n}${dup(n.n)?' ('+D.nodes[n.p].n+(n.l===3?' – '+D.nodes[D.nodes[n.p].p].n:'')+')':''}</label>`).join('')||'<span class="cap">Không có đơn vị</span>'}</div></details>`}
 const optsCo=()=>D.nodes.filter(n=>n.l===1);
 const optsKh=o=>D.nodes.filter(n=>n.l===2&&(!o.co.length||o.co.includes(n.p)));
 const optsPh=o=>D.nodes.filter(n=>n.l===3&&(o.kh.length?o.kh.includes(n.p):(!o.co.length||o.co.includes(D.nodes[n.p].p))));
@@ -442,7 +447,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(fld==='type'){const r=RNG[k],old=periods(o.type),a=old[r?o.from:o.per].s,b=old[r?o.to:o.per].e;o.type=t.value;if(!r)o.cper=null;const np=periods(o.type),lim=(['c','d','e','f','g','n','p51','p52'].includes(k))?PMAX[o.type]:99,fi=x=>Math.min(Math.max(np.findIndex(p=>p.s<=x&&x<=p.e),0),lim);if(r){o.from=fi(a);o.to=fi(b)}else o.per=fi(b)}
   else{o[fld]=t.type==='checkbox'?t.checked:+t.value;if(RNG[k]&&o.to<o.from){if(fld==='from')o.to=o.from;else o.from=o.to}}
   if(TRK[k])S[TRK[k]]=[];if(k==='c')S.wf=null;S.open=null;render()}});
-document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('ms')){S.open=d.open?d.dataset.k:(S.open===d.dataset.k?null:S.open);if(d.open)document.querySelectorAll('details.ms[open]').forEach(x=>{if(x!==d)x.open=false})}},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('ms')){if(d.open){if(MSK!==d.dataset.k){MSK=d.dataset.k;MSQ=''}const q=d.querySelector('.msq');if(q){q.value=MSQ;msFilter(d);if(matchMedia('(hover:hover)').matches)q.focus({preventScroll:true})}}else if(d.isConnected&&MSK===d.dataset.k){MSK=null;MSQ=''}S.open=d.open?d.dataset.k:(S.open===d.dataset.k?null:S.open);if(d.open)document.querySelectorAll('details.ms[open]').forEach(x=>{if(x!==d)x.open=false})}},true);
 const CGRP={period:['yearMode'],filter:['defA','defB'],chart:['cGr','cGrb','cBl','cOr','labels','smooth'],alert:['crit','tol'],all:Object.keys(CD)};
 /* Thẻ chọn kiểu slicer: bấm = chỉ chọn thẻ đó (bấm lại thẻ đang chọn duy nhất = chọn tất cả); quét chuột qua nhiều thẻ = chọn đồng thời các thẻ đã quét; Ctrl/Shift + bấm = thêm/bớt */
 let SW=null;
