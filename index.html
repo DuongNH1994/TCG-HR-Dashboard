@@ -44,6 +44,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .fr label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--mut);font-weight:500}
 .fr select{font:inherit;font-size:13px;padding:5px 7px;border:1px solid #c9d0db;border-radius:7px;background:#fff;color:var(--ink);min-width:96px}
 .ms.sm summary{min-width:210px}
+.msoff{display:block;cursor:not-allowed}.msoff .ms{opacity:.5}
 .bar[hidden]{display:none}
 .bar .note{margin-left:auto;font-size:12px;color:var(--mut)}
 h1{font-size:21px;margin:18px 0 2px;letter-spacing:-.2px}
@@ -428,9 +429,11 @@ function combo(id,labels,bars,lines,after,dr,opt){opt=opt||{};
 let MSQ='',MSK=null;const vnorm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().trim();
 function msFilter(d){const w=vnorm(MSQ).split(/\s+/).filter(Boolean);let n=0;d.querySelectorAll('.mp label').forEach(l=>{const x=vnorm(l.dataset.q),ok=w.every(q=>x.includes(q));l.style.display=ok?'':'none';n+=ok});const e=d.querySelector('.msn');if(e)e.style.display=n?'none':'block';}
 document.addEventListener('input',e=>{const t=e.target;if(t.classList&&t.classList.contains('msq')){MSQ=t.value;msFilter(t.closest('details.ms'))}});
-function msel(g,lv,opts){const sel=S[g][lv],k=g+'.'+lv,dup=n=>opts.filter(o=>o.n===n.n).length>1,par=n=>n.l===3?[D.nodes[n.p].n,D.nodes[D.nodes[n.p].p].n]:n.l===2?[D.nodes[n.p].n]:[];
+/* Bộ lọc Đơn vị (chốt 28/12/2026): Công ty chọn "Tất cả" hoặc MỘT công ty; Khối/Ban, Ban/Phòng chọn nhiều nhưng chỉ mở sau khi đã chọn Công ty */
+function msel(g,lv,opts){if(lv!=='co'&&!S[g].co.length)return `<span class="msoff" title="Chọn Công ty trước"><details class="ms dis" inert aria-disabled="true"><summary>Tất cả</summary></details></span>`;
+ const sel=S[g][lv],k=g+'.'+lv,dup=n=>opts.filter(o=>o.n===n.n).length>1,par=n=>n.l===3?[D.nodes[n.p].n,D.nodes[D.nodes[n.p].p].n]:n.l===2?[D.nodes[n.p].n]:[];
  const lab=sel.length?(sel.length===1?D.nodes[sel[0]].n:sel.length+' đã chọn'):'Tất cả';
- return `<details class="ms ${sel.length?'act':''}" data-k="${k}" ${S.open===k?'open':''}><summary>${lab}</summary><div class="mp">${opts.length?'<input type="text" class="msq" placeholder="Gõ để tìm kiếm" aria-label="Tìm đơn vị" autocomplete="off" spellcheck="false"><span class="cap msn" style="display:none">Không tìm thấy đơn vị</span>':''}${opts.map(n=>`<label data-q="${n.n+(dup(n)?' '+par(n).join(' ').replace(/Khối /g,''):'')}"><input type="checkbox" data-ms="${k}" value="${n.id}" ${sel.includes(n.id)?'checked':''}>${n.n}${dup(n)?' ('+par(n).join(', ')+')':''}</label>`).join('')||'<span class="cap">Không có đơn vị</span>'}</div></details>`}
+ return `<details class="ms ${sel.length?'act':''}" data-k="${k}" ${S.open===k?'open':''}><summary>${lab}</summary><div class="mp">${opts.length?'<input type="text" class="msq" placeholder="Gõ để tìm kiếm" aria-label="Tìm đơn vị" autocomplete="off" spellcheck="false"><span class="cap msn" style="display:none">Không tìm thấy đơn vị</span>':''}${lv==='co'?`<label data-q="Tất cả"><input type="radio" name="${k}" data-ms="${k}" value="" ${sel.length?'':'checked'}>Tất cả</label>`:''}${opts.map(n=>`<label data-q="${n.n+(dup(n)?' '+par(n).join(' ').replace(/Khối /g,''):'')}"><input type="${lv==='co'?'radio':'checkbox'}" name="${k}" data-ms="${k}" value="${n.id}" ${sel.includes(n.id)?'checked':''}>${n.n}${dup(n)?' ('+par(n).join(', ')+')':''}</label>`).join('')||'<span class="cap">Không có đơn vị</span>'}</div></details>`}
 const optsCo=()=>D.nodes.filter(n=>n.l===1);
 const optsKh=o=>D.nodes.filter(n=>n.l===2&&(!o.co.length||o.co.includes(n.p)));
 const optsPh=o=>D.nodes.filter(n=>n.l===3&&(o.kh.length?o.kh.includes(n.p):(!o.co.length||o.co.includes(D.nodes[n.p].p))));
@@ -442,7 +445,7 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.sd){S.sd[t.dataset.sd]=t.value;S.open=null;render();return}
  if(t.dataset.sc){S.sc[t.dataset.sc]=t.value;S.open=null;render();return}
  if(t.dataset.cfg){const k=t.dataset.cfg;CFG[k]=t.type==='checkbox'?t.checked:t.type==='number'?Math.min(Math.max(+t.value||0,0),100):t.value;saveCfg();applyCfg();S.a=DEF.a();S.b=DEF.b();S.c=DEF.c();S.d=DEF.d();S.trA=[];S.trB=[];S.trC=[];S.trD=[];render();return}
- if(t.dataset.ms){const k=t.dataset.ms,[g,lv]=k.split('.'),id=+t.value;S[g][lv]=t.checked?[...S[g][lv],id]:S[g][lv].filter(x=>x!==id);prune(g);if(TRK[g])S[TRK[g]]=[];S.open=k;render();return}
+ if(t.dataset.ms){const k=t.dataset.ms,[g,lv]=k.split('.'),id=+t.value;if(lv==='co'){const o=S[g];o.co=t.value===''?[]:[id];o.kh=[];if(o.ph)o.ph=[]}else{S[g][lv]=t.checked?[...S[g][lv],id]:S[g][lv].filter(x=>x!==id);prune(g)}if(TRK[g])S[TRK[g]]=[];S.open=lv==='co'?null:k;render();return}
  if(t.dataset.f){const [k,fld]=t.dataset.f.split('.'),o=S[k];
   if(fld==='type'){const r=RNG[k],old=periods(o.type),a=old[r?o.from:o.per].s,b=old[r?o.to:o.per].e;o.type=t.value;if(!r)o.cper=null;const np=periods(o.type),lim=(['c','d','e','f','g','n','p51','p52'].includes(k))?PMAX[o.type]:99,fi=x=>Math.min(Math.max(np.findIndex(p=>p.s<=x&&x<=p.e),0),lim);if(r){o.from=fi(a);o.to=fi(b)}else o.per=fi(b)}
   else{o[fld]=t.type==='checkbox'?t.checked:+t.value;if(RNG[k]&&o.to<o.from){if(fld==='from')o.to=o.from;else o.from=o.to}}
