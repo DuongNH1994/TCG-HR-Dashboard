@@ -263,7 +263,7 @@ html.dark .k5 span{color:#aab3c2}html.dark .k5 b{color:#e6e9ef}html.dark .k5 sma
 .r5c{grid-template-columns:minmax(0,1.4fr) minmax(0,3fr)}
 .c5{display:flex;flex-direction:column;min-width:0}
 .c5 .ct{margin-bottom:4px}
-.c5 .cv{margin-top:auto}.cv.hsc{overflow-x:auto;overflow-y:hidden}.hs{position:relative;height:100%}
+.c5 .cv{margin-top:auto}.ct,.lgs,.gw{display:grid;grid-template-columns:minmax(0,1fr)}.ct>span,.lgs>.lg,.gw>span{grid-area:1/1;min-width:0}.lgs>.lg{align-self:start;align-content:flex-start}.crumb{flex-wrap:nowrap!important;padding:8px 16px!important}.crumb>*{flex:none;white-space:nowrap}.crumb .cbk~.hint{font-size:12px;padding:4px 10px}.crumb .hint{flex:0 1 auto;white-space:normal;text-align:center;line-height:1.25;border-radius:14px}.gx{visibility:hidden;pointer-events:none;user-select:none}.crumb{box-sizing:border-box;min-height:56px}#view canvas{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:0}.cv.hsc{overflow-x:auto;overflow-y:hidden}.hs{position:relative;height:100%}
 </style>
 </head>
 <body>
@@ -391,7 +391,7 @@ function fitBars(ch){const BW=64,G=4,ds=ch.data.datasets.filter(d=>d.type!=='lin
 /* biểu đồ theo đơn vị (nhãn nhiều dòng): mỗi cột rộng ít nhất bằng nhãn trục và nhãn số; vượt khung thì cuộn ngang trong khung */
 const HSC={};
 function fitScroll(id,labels,nb){const cv=document.getElementById(id);if(!cv||!labels.some(Array.isArray))return;const box=cv.closest('.cv');if(!box)return;
- const tw=Math.max(...labels.flat().map(t=>txtW(t,'12px Inter,system-ui,sans-serif'))),need=Math.ceil(Math.max(tw+12,nb*32)*labels.length+120);if(need<=box.clientWidth)return;
+ const tw=Math.max(...labels.flat().map(t=>txtW(t,'12px Inter,system-ui,sans-serif'))),n0=labels.length;if((box.clientWidth-100)/n0>=Math.max(tw+4,nb*24))return;const need=Math.ceil(Math.max(tw+12,nb*32)*n0+110);
  const h=document.createElement('div');h.className='hs';h.style.width=need+'px';cv.before(h);h.appendChild(cv);box.classList.add('hsc');const k=JSON.stringify(labels),o=HSC[id];box.scrollLeft=o&&o.k===k?o.x:0;HSC[id]={k,x:box.scrollLeft};box.onscroll=()=>{HSC[id].x=box.scrollLeft}}
 function combo(id,labels,bars,lines,after,dr,opt){opt=opt||{};fitScroll(id,labels,bars.length);
  lines=Array.isArray(lines)?lines:[lines];
@@ -519,12 +519,12 @@ function pHC(){const sel1=selOf(S.u1),sel2=selOf(S.u2),L1=FL(scopeOf(sel1),S.q1)
  const alab=st=>{const pp=periods(st.type);return TY[st.type]+' '+pp[st.from].l+(st.from===st.to?'':'–'+pp[st.to].l)};
  const panel=(ti,filters,cards,title,cid,cr,lg)=>`<section class="panel"><div class="ph"><h2>${ti}</h2>${(()=>{const k=cid==='h21'?['u1','a','q1']:['u2','b','sb','sc','q2'],d=k.every(x=>isDef(S[x],DEF[x]()));return `<button class="clra" data-clrall="${cid}" ${d?'disabled':''}>Xóa tất cả lọc</button>`})()}</div><div class="fbar">${filters}</div>${cards}${cr}<h3 class="ct">${title}</h3>${lg}<div class="cv" style="height:340px"><canvas id="${cid}"></canvas></div></section>`;
 if(S.cu!=null&&!kids.includes(S.cu))S.cu=null;
- const cuL=S.cu!=null?FL(D.nodes[S.cu].ph,S.q2):L2,cuN=S.cu!=null?D.nodes[S.cu].n:nm2,cdRowsS=cdRows(cuL,k.e),cdH=cdHeight(cdRowsS.length);
+ const cuL=S.cu!=null?FL(D.nodes[S.cu].ph,S.q2):L2,cuN=S.cu!=null?D.nodes[S.cu].n:nm2,cdRowsS=cdRows(cuL,k.e),cdH=cdHeight(D.cd.length)/* cao cố định theo tổng số chức danh, không đổi khi bấm/khoan sâu */;
  {const fr=o=>S.sc.k==='d'?o.d:S.sc.k==='c'?o.v:S.sc.k==='x'?o.v-o.d:(o.d?pc(o.v,o.d):(o.v?1e9:-1));cdRowsS.sort((p,q)=>(S.sc.o==='desc'?fr(q)-fr(p):fr(p)-fr(q))||p.c-q.c)}
  const t3c=`Biểu đồ 2.3: Định biên, số lượng CBNV cuối kỳ và tỷ lệ lấp đầy định biên theo chức danh của ${cuN} tại ${k.l}`;
  const sortC='';
  const lgc=`<div class="lg"><span><i style="background:${C.gr};border:1px solid ${C.grb};box-sizing:border-box"></i>Định biên</span><span><i style="background:${C.bl}"></i>CBNV cuối kỳ</span><span><b style="color:${C.up}">Thừa</b> / <b style="color:${C.dn}">Thiếu</b> so với định biên</span></div>`;
- const h22=panel('THEO ĐƠN VỊ',unitGrp('u2',false)+p2+qG('q2')+fgroup('Sắp xếp',fld('Đơn vị',srtSel('sb',[['d','Định biên'],['c','CBNV'],['r','Lấp đầy (%)']]))+fld('Chức danh',srtSel('sc',[['d','Định biên'],['c','CBNV'],['x','Chênh lệch'],['r','Lấp đầy (%)']])),'sbsc',isDef(S.sb,DEF.sb())&&isDef(S.sc,DEF.sc()))+sortC,c2,t2,'h22',crumb('b',S.trB,nm2,kids.every(id=>D.nodes[id].l>=3)?'Bấm vào cột để xem chức danh bên phải · Ban/Phòng là cấp nhỏ nhất':'Bấm vào cột để xem chức danh bên phải · Bấm đúp để khoan sâu'),lgf(kc?k.l:'',kc?kc.l:'')).replace('style="height:340px"><canvas id="h22">',`style="height:${cdH}px"><canvas id="h22">`).replace('<h3 class="ct">','<div class="g22"><div><h3 class="ct">').replace(/<\/section>$/,`</div><div><h3 class="ct">${t3c}</h3>${lgc}<div class="cv" style="height:${cdH}px"><canvas id="h22cd"></canvas></div></div></div></section>`);
+ const h22=panel('THEO ĐƠN VỊ',unitGrp('u2',false)+p2+qG('q2')+fgroup('Sắp xếp',fld('Đơn vị',srtSel('sb',[['d','Định biên'],['c','CBNV'],['r','Lấp đầy (%)']]))+fld('Chức danh',srtSel('sc',[['d','Định biên'],['c','CBNV'],['x','Chênh lệch'],['r','Lấp đầy (%)']])),'sbsc',isDef(S.sb,DEF.sb())&&isDef(S.sc,DEF.sc()))+sortC,c2,t2,'h22',crumb('b',S.trB,nm2,kids.every(id=>D.nodes[id].l>=3)?'Bấm vào cột để xem chức danh bên phải · Cấp nhỏ nhất':'Bấm vào cột để xem chức danh bên phải · Bấm đúp để khoan sâu'),lgf(kc?k.l:'',kc?kc.l:'')).replace('style="height:340px"><canvas id="h22">',`style="height:${cdH}px"><canvas id="h22">`).replace('<h3 class="ct">','<div class="g22"><div><h3 class="ct">').replace(/<\/section>$/,`</div><div><h3 class="ct">${t3c}</h3>${lgc}<div class="cv" style="height:${cdH}px"><canvas id="h22cd"></canvas></div></div></div></section>`);
  
  return{h:`<h1>(2) Định biên và Biến động nhân sự</h1><div class="sec">Định biên</div>`+panel('THEO THỜI GIAN',unitGrp('u1',true)+p1+qG('q1'),c1,t1,'h21',crumb('a',S.trA,alab(S.a),S.a.type==='M'?'Tháng là cấp nhỏ nhất':'Bấm đúp vào cột để khoan sâu'),lgf('','',true))+h22,
  i(){const mkc=(id,lb,Ls,m,dr,mc)=>{const V=Ls.map((L,i)=>val(L,m[i]));const Dd=V.map(v=>v?v.d:null),Cc=V.map(v=>v?v.c:null),lab=()=>'';
@@ -608,7 +608,7 @@ const chg=(L,p)=>{const c=HC(L,p.e),q=HC(L,p.s-1);return c||q?{c,p:q,d:c-q,r:q?p
 /* gắn +/- so với kỳ quá khứ lên cột kỳ lựa chọn; bad=1: tăng là tín hiệu xấu (nghỉ việc) */
 const vsOld=(b,o,bad)=>{const z=b.dl;b.dl=i=>{const e=z&&z(i),v=b.data[i],p=o.data[i];if(v==null||p==null)return e;const d=v-p;return{t:sg(d),c:d?((d>0)!==!!bad?C.up:C.dn):C.mut,t2:e?e.t:''}}};
 const sg=n=>(n>0?'+':'')+f(n),sgp=n=>n==null?'—':(n>0?'+':'')+f(n,2)+'%';
-function kcard2(label,v,pl,cl){const a=pl?` <small>(${pl})</small>`:'',b=cl?` <small>(${cl})</small>`:'';const row=(l,x)=>`<div class="kr"><span>${l}</span><b>${x}</b></div>`;if(!v)return `<div class="kc"><div class="kl">${label}</div>${row('CBNV cuối kỳ trước'+a,'—')}${row('CBNV cuối kỳ'+b,'—')}<div class="kr kt"><b>--</b><b>--</b></div></div>`;const tone=v.d>0?'hi':v.d<0?'lo':'eq';
+function kcard2(label,v,pl,cl){const a=pl?` <small>(${pl})</small>`:'',b=cl?` <small>(${cl})</small>`:'';const row=(l,x)=>`<div class="kr"><span class="gw"><span>${l}</span><span class="gx" aria-hidden="true">${l.replace(PRX,'T12/2026')}</span></span><b style="min-width:54px;text-align:right">${x}</b></div>`;if(!v)return `<div class="kc"><div class="kl">${label}</div>${row('CBNV cuối kỳ trước'+a,'—')}${row('CBNV cuối kỳ'+b,'—')}<div class="kr kt"><b>--</b><b>--</b></div></div>`;const tone=v.d>0?'hi':v.d<0?'lo':'eq';
  return `<div class="kc"><div class="kl">${label}</div>${row('CBNV cuối kỳ trước'+a,f(v.p))}${row('CBNV cuối kỳ'+b,f(v.c))}<div class="kr kt"><b class="t-${tone}">${v.r==null?'—':v.d?sgp(v.r):'0%'}</b><b class="t-${tone}">${v.d?sg(v.d):'--'}</b></div></div>`}
 const lgf2=(a,b,avg)=>{const sw=(c,t)=>`<span><i style="background:${c}"></i>${t}</span>`,ln=(c,t,d)=>`<span><i class="ln" style="border-top-color:${c};${d?'border-top-style:dashed':''}"></i>${t}</span>`,sf=x=>x?' ('+x+')':'';
  return `<div class="lg">${b?sw(mix(C.bl,.58),'CBNV cuối kỳ'+sf(b)):''}${sw(C.bl,'CBNV cuối kỳ'+sf(a))}${avg?sw(C.up,'Tăng so với kỳ trước')+sw(mix(C.dn,.35),'Giảm so với kỳ trước'):''}${b?ln(C.old,'% Tỷ lệ thay đổi'+sf(b),1):''}${ln(C.or,'% Tỷ lệ thay đổi'+sf(a))}${avg?ln(C.avg,'% Tỷ lệ thay đổi trung bình giai đoạn',1):''}</div>`};
@@ -972,15 +972,15 @@ function reasonRows(T,lm){/* gộp Tự nguyện và Manage out trong một danh
   if(lm===3&&T.pn)o.push({n:XPN,v:r[NLR],t:T.n,c:C.pn,j:NLR});return o.sort((p,q)=>q.v-p.v)}
 const lgS=it=>`<div class="lg">${it.map(([c,t,ln])=>ln?`<span><i class="ln" style="border-top-color:${c}${ln===2?';border-top-style:dashed':''}"></i>${t}</span>`:`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`;
 
-const cell5=(t,id,lg)=>`<div class="c5"><h3 class="ct">${t}</h3>${lg||''}<div class="cv" style="height:340px"><canvas id="${id}"></canvas></div></div>`;
+const cell5=(t,id,lg,lw)=>`<div class="c5"><h3 class="ct">${t}</h3>${lw?`<div class="lgs">${lg||'<div class="lg"></div>'}${lw.replace('class="lg"','class="lg gx" aria-hidden="true"')}</div>`:lg||''}<div class="cv" style="height:340px"><canvas id="${id}"></canvas></div></div>`;
 /* 6 biểu đồ chi tiết của một phạm vi L tại một kỳ wp; X = danh sách [id canvas, số thứ tự] theo thứ tự: loại nghỉ, thâm niên, độ tuổi, nhóm chức danh, xếp loại, lý do */
 const DET1=[2,3,4,5,6,7].map(n=>['h5'+n,'5.'+n]),DET2=[9,10,11,12,13,14].map(n=>['h5'+n,'5.'+n]);
 function lvDet(X,L,lm,wp,nm){const T=TOV(L,lm,wp.s,wp.e),at=` của ${nm} tại ${wp.l}`,ti=(i,t)=>`Biểu đồ ${X[i][1]}: ${t}${at}`;
   const XLC=[dark(C.bl),C.bl,mix(C.bl,.45),mix(C.or,.35),C.or,'#b4bdca'],XLN=new Array(D.xl.length).fill(0);T.ls.forEach(i=>XLN[D.lk[i]]++);/* số người nghỉ theo bậc, để ẩn bậc = 0 khỏi chú thích */
   const T2=TOV(L,3,wp.s,wp.e),G2=[['Tự nguyện',T2.v,C.bl,'Tự nguyện'],['Manage out',T2.mo,C.or,'Manage out'],[XPN,T2.pn,C.pn,'Chuyển PN']];
-  return{a:cell5(ti(0,'Cơ cấu nghỉ việc theo loại nghỉ'),X[0][0],L.length<NP?lgS(G2.filter(q=>q[1]).map(q=>[q[2],q[0]])):''),
+  return{a:cell5(ti(0,'Cơ cấu nghỉ việc theo loại nghỉ'),X[0][0],L.length<NP?lgS(G2.filter(q=>q[1]).map(q=>[q[2],q[0]])):'',lgS(G2.map(q=>[q[2],q[0]]))),
     b:`<div class="r5 r5b">${cell5(ti(1,'Nghỉ việc theo thâm niên'),X[1][0])}${cell5(ti(2,'Nghỉ việc theo độ tuổi'),X[2][0])}${cell5(ti(3,'Nghỉ việc theo nhóm chức danh'),X[3][0])}</div>
-   <div class="r5 r5c">${cell5(ti(4,'Nghỉ việc theo xếp loại gần nhất'),X[4][0],lgS(D.xl.map((t,i)=>[XLC[i],t]).filter((_,i)=>XLN[i]>0)))}${cell5(ti(5,'Nghỉ việc theo nhóm lý do'),X[5][0],lgS([[C.bl,`Tự nguyện: ${f(T.v)} (${f(pc(T.v,T.n),1)}%)`],[C.or,`Manage out: ${f(T.mo)} (${f(pc(T.mo,T.n),1)}%)`],[C.pn,`${XPN}: ${f(T.pn)} (${f(pc(T.pn,T.n),1)}%)`]].filter((_,i)=>[T.v,T.mo,T.pn][i]>0)))}</div>`,
+   <div class="r5 r5c">${cell5(ti(4,'Nghỉ việc theo xếp loại gần nhất'),X[4][0],lgS(D.xl.map((t,i)=>[XLC[i],t]).filter((_,i)=>XLN[i]>0)),lgS(D.xl.map((t,i)=>[XLC[i],t])))}${cell5(ti(5,'Nghỉ việc theo nhóm lý do'),X[5][0],lgS([[C.bl,`Tự nguyện: ${f(T.v)} (${f(pc(T.v,T.n),1)}%)`],[C.or,`Manage out: ${f(T.mo)} (${f(pc(T.mo,T.n),1)}%)`],[C.pn,`${XPN}: ${f(T.pn)} (${f(pc(T.pn,T.n),1)}%)`]].filter((_,i)=>[T.v,T.mo,T.pn][i]>0)),lgS(['Tự nguyện','Manage out',XPN].map(t=>[C.bl,t+': 8.888 (88,8%)'])))}</div>`,
     i(){
     /* cơ cấu loại nghỉ không chịu thẻ Tự nguyện/Manage out: luôn hiện đủ 2 loại của kỳ đang xem */
     donut(X[0][0],G2.map(q=>q[0]),G2.map(q=>q[1]),G2.map(q=>q[2]),{raw:1,ct:'Tổng nghỉ việc',sl:G2.map(q=>q[3])});
@@ -1035,7 +1035,7 @@ function pNV2(){
   const h=`<section class="panel"><div class="ph"><h2>THEO ĐƠN VỊ</h2><button class="clra" data-clrall="h58" ${dis}>Xóa tất cả lọc</button></div>
    <div class="fbar">${unitGrp('u52',false)+fK+qG5('q52')+fS}</div>
    ${cards5(L,lm,A.type,A.per)}
-   ${crumb5('b',S.tr52,nm,'Bấm vào cột để xem chi tiết đơn vị'+(low?' · Ban/Phòng là cấp nhỏ nhất':' · Bấm đúp để khoan sâu'))}
+   ${crumb5('b',S.tr52,nm,'Bấm vào cột để xem chi tiết đơn vị'+(low?' · Cấp nhỏ nhất':' · Bấm đúp để khoan sâu'))}
    <div class="r5 r5a">${cell5(`Biểu đồ 5.8: Số lượng nghỉ việc và tỷ lệ nghỉ việc của ${nm} tại ${k.l}${kc?' so với '+kc.l:''}`,'h58',lg)}
      ${dt.a}</div>
    ${dt.b}</section>`;
@@ -1079,15 +1079,26 @@ function morph(a,b){
   while(x){const n=x.nextSibling;x.remove();x=n}
   if(a.nodeName==='INPUT'&&(a.type==='checkbox'||a.type==='radio')){if(a.checked!==b.hasAttribute('checked'))a.checked=b.hasAttribute('checked')}
   else if(a.nodeName==='SELECT'){const i=[...a.options].findIndex(o=>o.hasAttribute('selected'));a.selectedIndex=i<0?0:i}}
+/* GIỮ CHỖ (chốt 29/12/2026: bấm/khoan sâu chỉ đổi dữ liệu, tuyệt đối không xê dịch, không nháy).
+   Mỗi tiêu đề có kèm các bản ẩn (.gx) viết với tên đơn vị và kỳ dài nhất, xếp chồng cùng ô lưới, nên chiều cao luôn cố định ở mọi độ rộng. */
+let GNAMES=null;const GMULTI=new Set();const PRX=/(T\d{1,2}\/|Q\d\/)?20\d\d/g;
+function giuCho(root){if(!GNAMES){const F='600 14px Inter,system-ui,sans-serif';GNAMES=[...new Set(D.nodes.map(n=>n.n))].sort((a,b)=>txtW(b,F)-txtW(a,F)).slice(0,8)}
+ root.querySelectorAll('h3.ct').forEach(h=>{const t=h.textContent,m=/^(.*? của )(.+?)( (?:tại|từ) .*)$/.exec(t);if(!m)return;if(m[2].includes(', '))GMULTI.add(m[2]);
+  h.innerHTML=[t,...[...GNAMES,...GMULTI].map(n=>(m[1]+n+m[3]).replace(PRX,'T12/2026'))].map((x,i)=>i?`<span class="gx" aria-hidden="true">${x}</span>`:`<span>${x}</span>`).join('')})}
+/* giữ nguyên trạng thái rê chuột sau khi vẽ lại: chú giải không biến mất rồi hiện lại */
+let MPOS=null;['pointermove','pointerdown'].forEach(q=>document.addEventListener(q,e=>{MPOS=e.pointerType==='mouse'?[e.clientX,e.clientY]:null},true));
+function giuChuot(){if(!MPOS)return;const el=document.elementFromPoint(...MPOS);const ch=el&&el.nodeName==='CANVAS'&&Chart.getChart(el);if(!ch)return;const r=el.getBoundingClientRect(),z=r.width/el.clientWidth||1,native=new MouseEvent('mousemove',{clientX:MPOS[0],clientY:MPOS[1]});try{ch._eventHandler({type:'mousemove',chart:ch,native,x:(MPOS[0]-r.left)/z,y:(MPOS[1]-r.top)/z})}catch(e){}}
+/* bấm đúp không bôi đen chữ quanh biểu đồ */
+document.addEventListener('mousedown',e=>{if(e.target.nodeName==='CANVAS'&&e.detail>1)e.preventDefault()});
 let PGV=null;/* mục đang hiển thị */
-function setView(h){const v=$('#view');if(PGV!==S.page){v.innerHTML=h;mvClr(v);PGV=S.page;return}
+function setView(h){const v=$('#view');if(PGV!==S.page){GMULTI.clear();v.innerHTML=h;mvClr(v);giuCho(v);PGV=S.page;return}
   v.querySelectorAll('.hs').forEach(h=>{const b=h.parentElement;b.onscroll=null;h.replaceWith(h.firstChild)});
-  const t=document.createElement('template');t.innerHTML=`<div>${h}</div>`;const n=t.content.firstChild;mvClr(n);
+  const t=document.createElement('template');t.innerHTML=`<div>${h}</div>`;const n=t.content.firstChild;mvClr(n);giuCho(n);
   for(const q of v.attributes)n.setAttribute(q.name,q.value);morph(v,n);const o=v.querySelector('details.ms[open]');if(o)msFilter(o)}
 function mvClr(root){root.querySelectorAll('section.panel').forEach(p=>{const ph=p.querySelector(':scope>.ph'),b=ph&&ph.querySelector('.clra'),fb=p.querySelector('.fbar');if(!b||!fb)return;
   /* Khung có tên: nút nằm cùng dòng tên khung, sát mép trên của hàng lọc đầu tiên. Khung không tên: nút ở cuối hàng lọc đầu tiên, căn phải (không tách dòng riêng) */
   if(ph.querySelector('h2'))return;b.classList.add('inbar');fb.appendChild(b);fb.classList.add('hasclr');ph.remove()})}
-function render(){charts.forEach(c=>c.destroy());charts.length=0;try{const z=curZ();window.$lz=z;Chart.defaults.devicePixelRatio=(window.devicePixelRatio||1)*Math.max(1,z)}catch(e){}buildNav();let pg;const MSG={h:'<section class="panel"><b>Không hiển thị được hạng mục này.</b> Bấm F5 để tải lại trang.</section>'};try{pg=PAGES[S.page]()}catch(e){console.error(e);try{Object.keys(DEF).forEach(k=>{S[k]=DEF[k]()});S.sp1=S.sp2=null;S.wf=null;S.cu=null;S.wu=null;S.trA=[];S.trB=[];S.trC=[];S.trD=[];S.tr51=[];S.tr52=[];S.w51=S.su52=null;pg=PAGES[S.page]()}catch(e2){console.error(e2);pg=MSG}}setView(pg.h);eqCardsObs();/* Chart.js đo khung theo cỡ SAU thu phóng: tạm bỏ thu phóng trong lúc vẽ để biểu đồ đúng cỡ ngay lần đầu, không phải vẽ lại (gây nháy) */const vz=$('#view');try{applyZoom()}catch(e){}vz.style.transform='none';try{if(pg.i)pg.i()}catch(e){console.error(e)}cnt();try{applyZoom()}catch(e){vz.style.transform=''}}
+function render(){charts.forEach(c=>c.destroy());charts.length=0;try{const z=curZ();window.$lz=z;Chart.defaults.devicePixelRatio=(window.devicePixelRatio||1)*Math.max(1,z)}catch(e){}buildNav();let pg;const MSG={h:'<section class="panel"><b>Không hiển thị được hạng mục này.</b> Bấm F5 để tải lại trang.</section>'};try{pg=PAGES[S.page]()}catch(e){console.error(e);try{Object.keys(DEF).forEach(k=>{S[k]=DEF[k]()});S.sp1=S.sp2=null;S.wf=null;S.cu=null;S.wu=null;S.trA=[];S.trB=[];S.trC=[];S.trD=[];S.tr51=[];S.tr52=[];S.w51=S.su52=null;pg=PAGES[S.page]()}catch(e2){console.error(e2);pg=MSG}}setView(pg.h);eqCardsObs();/* Chart.js đo khung theo cỡ SAU thu phóng: tạm bỏ thu phóng trong lúc vẽ để biểu đồ đúng cỡ ngay lần đầu, không phải vẽ lại (gây nháy) */const vz=$('#view');try{applyZoom()}catch(e){}vz.style.transform='none';try{if(pg.i)pg.i()}catch(e){console.error(e)}cnt();try{applyZoom()}catch(e){vz.style.transform=''}giuChuot()}
 const m0=/#muc-(\d)/.exec(location.hash);if(m0&&+m0[1]>=1&&+m0[1]<=NAV.length)S.page=+m0[1]-1;
 window.addEventListener('hashchange',()=>{const m=/#muc-(\d)/.exec(location.hash),p=m?+m[1]-1:S.page;if(p>=0&&p<NAV.length&&p!==S.page){S.page=p;render()}});
 (()=>{const ap=document.querySelector('.app');try{if(localStorage.getItem('tcg_sc')==='1')ap.classList.add('sc')}catch(e){}
