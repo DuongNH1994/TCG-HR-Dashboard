@@ -271,6 +271,22 @@ html.dark .k5 span{color:#aab3c2}html.dark .k5 b{color:#e6e9ef}html.dark .k5 sma
 /* thẻ số: số thẳng dòng đầu của tên và sát lề phải */
 .kcs.k4 .kr,.kcs.k4 .kr:has(small){align-items:baseline!important}.kcs.k4 .kr b{justify-content:flex-end}.kcs.k4 .kr.kt b:first-child{justify-content:flex-start}
 /* mục (5): căn giữa từng nửa thẻ (người dùng chốt 29/12/2026) */.kcs.k4 .k5>div{align-items:center;text-align:center;padding:0 8px!important}.kcs.k4 .k5 small{width:104px;max-width:100%;padding-right:0}.kcs.k4 .k5 em{justify-content:center}
+/* thẻ số mục (2), (5): bề rộng cố định, gọn theo nội dung, không kéo hết chiều ngang (29/12/2026) */
+.kcs.k4{gap:8px;justify-content:flex-start}.kcs.k4 .kc{flex:0 0 232px!important;max-width:none!important;box-sizing:border-box;padding-left:12px!important;padding-right:12px!important}.kcs.k4 .ksep{margin:2px 5px}
+.kcs.k4 .kl{font-size:12.5px!important}.kcs.k4 .kr{font-size:13px}.kcs.k4 .kr small{font-size:12px}.kcs.k4 .kr b{font-size:17px}.kc.ky .kr.kt b[class*="t-"]{padding:1px 9px!important}
+.kcs.k4 .k5>div{padding:0 3px!important}.kcs.k4 .k5 span{font-size:12px}.kcs.k4 .k5 b{font-size:18px}.kcs.k4 .k5 em{font-size:15px}.kcs.k4 .k5 small{width:90px;font-size:11.5px}
+/* thẻ số mục (3) (29/12/2026): bề rộng cố định theo khung, không co theo số; mỗi cặp: hai nhóm ở hai đầu, thanh tỷ lệ ở dưới */
+.kline{display:grid!important;width:max-content;max-width:none!important;grid-template-columns:118px 128px 240px 240px!important;margin:4px 0 14px!important}
+.kline>div{padding:6px 14px 9px!important;box-sizing:border-box}
+.kline .kll{padding:6px 10px 9px!important}.kline .kll,.kline .k1{display:flex!important;flex-direction:column;justify-content:center!important;align-items:center;text-align:center}
+.kline .kll span,.kline .kli span{display:flex;align-items:center;gap:6px;font-size:12.5px!important;line-height:1.35;font-weight:500;text-transform:none;letter-spacing:0;margin:0;white-space:nowrap}
+.kline .kll span{color:#d6e4ff}.kline .kll b,.kline .kli b{font-size:18px!important;font-weight:700!important;line-height:1.35;letter-spacing:0;margin:0;font-variant-numeric:tabular-nums}
+.kline .kp{display:grid!important;grid-template-columns:1fr 1fr;align-content:center}
+.kline .pt.r{text-align:right}.kline .pt.r span{justify-content:flex-end}
+.kline .pt span i{width:9px;height:9px;border-radius:2px;flex:none}
+.kline .pt b small{margin:0 0 0 6px;font-size:12px!important}.kline .pt.r b small{margin:0 6px 0 0}
+.kline .kp .kbar{grid-column:1/-1;margin-top:5px;min-width:0}
+.kcs.k4 .kr.kt{min-height:31px;box-sizing:border-box}
 .cv.hsc{overflow-x:auto;overflow-y:hidden}.hs{position:relative;height:100%}
 </style>
 </head>
@@ -796,10 +812,11 @@ function pCS(){
   /* thanh tỷ lệ mini dưới mỗi cặp (cùng màu với biểu đồ cũ: FTE xanh / Non-FTE cam; Back xám / Front xanh) */
   const kbar=(a,b,c1,c2)=>{const t=a+b||1;return `<i class="kbar"><em style="width:${a/t*100}%;background:${c1}"></em><em style="width:${b/t*100}%;background:${c2}"></em></i>`};
   const pr=(a,b,t)=>`${f(a)} <small>(${t?f(pc(a,t),1):'0,0'}%)</small> / ${f(b)} <small>(${t?f(pc(b,t),1):'0,0'}%)</small>`;
-  const kline=`<div class="kline"><div class="kll">Kỳ lựa chọn<b>${k.l}</b></div>
-   <div class="kli"><span>CBNV cuối kỳ</span><b>${f(s.n)}</b></div>
-   <div class="kli"><span>FTE / Non-FTE</span><b>${pr(sF.ft[0],sF.ft[1],sF.n)}</b>${kbar(sF.ft[0],sF.ft[1],'#4a7bc4','#f47230')}</div>
-   <div class="kli"><span>Back / Front</span><b>${pr(sB.bf[0],sB.bf[1],sB.n)}</b>${kbar(sB.bf[0],sB.bf[1],'#8a94a6','#4a7bc4')}</div></div>`;
+  const kpair=(na,a,ca,nb,b,cb,t)=>{const p=x=>`<small>${t?f(pc(x,t),1):'0,0'}%</small>`;return `<div class="kli kp"><div class="pt"><span><i style="background:${ca}"></i>${na}</span><b>${f(a)}${p(a)}</b></div><div class="pt r"><span>${nb}<i style="background:${cb}"></i></span><b>${p(b)}${f(b)}</b></div>${kbar(a,b,ca,cb)}</div>`};
+  const kline=`<div class="kline"><div class="kll"><span>Kỳ lựa chọn</span><b>${k.l}</b></div>
+   <div class="kli k1"><span>CBNV cuối kỳ</span><b>${f(s.n)}</b></div>
+   ${kpair('FTE',sF.ft[0],'#4a7bc4','Non-FTE',sF.ft[1],'#f47230',sF.n)}
+   ${kpair('Back',sB.bf[0],'#8a94a6','Front',sB.bf[1],'#4a7bc4',sB.n)}</div>`;
   const pa=pcur(S.g.type),G=S.g;if(G.to>=pa.length)G.to=pa.length-1;if(G.from>G.to)G.from=G.to;
   const per=pa.slice(G.from,G.to+1),st=per.map(p=>strucOf(L,p.e)),ns=st.map(x=>x.n),vT=st.map(x=>x.n?x.ts/x.n:null),rg=`từ ${per[0].l} đến ${per[per.length-1].l}`;
   const fT=fgroup('Kỳ',fld('Loại kỳ',`<select data-f="g.type">${TYopt(G.type)}</select>`)+fld('Từ',`<select data-f="g.from">${PEopt(pa,G.from)}</select>`)+fld('Đến',`<select data-f="g.to">${PEopt(pa,G.to)}</select>`),'g',isDef(G,DEF.g()));
