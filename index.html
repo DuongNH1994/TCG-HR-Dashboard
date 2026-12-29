@@ -171,7 +171,7 @@ html.dark .kc.ky{background:linear-gradient(135deg,#2c68cc 0%,#173f80 100%)!impo
 .fgb .ms summary{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:22px!important}
 .fgb .fw-u .ms,.fgb .fw-u .ms summary{width:92px!important;min-width:92px!important;max-width:92px!important}
 .fgb .fw-t select{width:72px!important;min-width:72px!important;max-width:72px!important}
-.fgb .fw-p select,.fgb .fld select.csel{width:88px!important;min-width:88px!important;max-width:88px!important}
+.fgb .fw-p select,.fgb .fld select.csel{width:76px!important;min-width:76px!important;max-width:76px!important}
 .fgb .fw-s select{width:104px!important;min-width:104px!important;max-width:104px!important;font-size:12px!important}
 .fgb .fw-c{min-width:0}.fgb .fw-c .chk{height:32px;min-width:0;display:inline-flex;align-items:center;gap:5px;margin-right:6px}
 .fgb .fw-c{display:flex;flex-direction:column}.fgb .fw-c>.chk+select,.fgb .fw-c select.csel{display:inline-block}
@@ -263,7 +263,7 @@ html.dark .k5 span{color:#aab3c2}html.dark .k5 b{color:#e6e9ef}html.dark .k5 sma
 .r5c{grid-template-columns:minmax(0,1.4fr) minmax(0,3fr)}
 .c5{display:flex;flex-direction:column;min-width:0}
 .c5 .ct{margin-bottom:4px}
-.c5 .cv{margin-top:auto}.ct,.lgs,.gw{display:grid;grid-template-columns:minmax(0,1fr)}.ct>span,.lgs>.lg,.gw>span{grid-area:1/1;min-width:0}.lgs>.lg{align-self:start;align-content:flex-start}.crumb{flex-wrap:nowrap!important;padding:8px 16px!important}.crumb>*{flex:none;white-space:nowrap}.crumb .cbk~.hint{font-size:12px;padding:4px 10px}.crumb .hint{flex:0 1 auto;white-space:normal;text-align:center;line-height:1.25;border-radius:14px}.gx{visibility:hidden;pointer-events:none;user-select:none}.crumb{box-sizing:border-box;min-height:56px}#view canvas{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:0}.cv.hsc{overflow-x:auto;overflow-y:hidden}.hs{position:relative;height:100%}
+.c5 .cv{margin-top:auto}.ct,.lgs,.gw{display:grid;grid-template-columns:minmax(0,1fr)}.ct>span,.lgs>.lg,.gw>span{grid-area:1/1;min-width:0}.lgs>.lg{align-self:start;align-content:flex-start}.crumb{flex-wrap:nowrap!important;padding:8px 16px!important}.crumb>*{flex:none;white-space:nowrap}.crumb .cbk~.hint{font-size:12px;padding:4px 10px}.crumb .hint{flex:0 1 auto;white-space:normal;text-align:center;line-height:1.25;border-radius:14px}.gx{visibility:hidden;pointer-events:none;user-select:none}.crumb{box-sizing:border-box;min-height:56px}#view canvas{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:0}/* thẻ số gọn (chốt 29/12/2026) */.kcs.k4 .kc{padding:6px 14px 7px!important}.kcs.k4 .kl{line-height:1.3;margin-bottom:3px!important;padding-bottom:4px!important}.kcs.k4 .kr{line-height:1.25;padding:1px 0}.kcs.k4 .kr b{line-height:1.25}.kcs.k4 .kr.kt{margin-top:3px;padding-top:4px}.kc.ky .kr.kt b[class*="t-"]{line-height:1.25!important}.kcs.k4 .k5{padding-top:3px;line-height:1.3}.kcs.k4 .k5 b{line-height:1.2}.kcs.k4 .k5 small{line-height:1.3}.cv.hsc{overflow-x:auto;overflow-y:hidden}.hs{position:relative;height:100%}
 </style>
 </head>
 <body>
@@ -393,7 +393,7 @@ const HSC={};
 function fitScroll(id,labels,nb){const cv=document.getElementById(id);if(!cv||!labels.some(Array.isArray))return;const box=cv.closest('.cv');if(!box)return;
  const tw=Math.max(...labels.flat().map(t=>txtW(t,'12px Inter,system-ui,sans-serif'))),n0=labels.length;if((box.clientWidth-100)/n0>=Math.max(tw+4,nb*24))return;const need=Math.ceil(Math.max(tw+12,nb*32)*n0+110);
  const h=document.createElement('div');h.className='hs';h.style.width=need+'px';cv.before(h);h.appendChild(cv);box.classList.add('hsc');const k=JSON.stringify(labels),o=HSC[id];box.scrollLeft=o&&o.k===k?o.x:0;HSC[id]={k,x:box.scrollLeft};box.onscroll=()=>{HSC[id].x=box.scrollLeft}}
-function combo(id,labels,bars,lines,after,dr,opt){opt=opt||{};fitScroll(id,labels,bars.length);
+function combo(id,labels,bars,lines,after,dr,opt){opt=opt||{};labels=labels.map(kyN);fitScroll(id,labels,bars.length);
  lines=Array.isArray(lines)?lines:[lines];
  const n=labels.length,sm=n>12||bars.length>2,fs=sm?9:11,num=a=>a.filter(v=>v!=null),maxV=Math.max(...bars.flatMap(b=>num(b.data)),1),R=lines.filter(l=>!l.ax).flatMap(l=>num(l.data)),yr=opt.yr?(()=>{const lo=opt.yr[0],hi=opt.yr[1],sp=Math.max(hi-lo,hi*.02,4);let b=null;for(let k=-1;k<=6;k++)for(const m of [1,2,2.5,5]){const st=m*Math.pow(10,k);for(let N=4;N<=8;N++){const mx=Math.ceil((hi+.12*N*st)/st)*st,mn=Math.max(0,mx-N*st),R=mx-mn,fh=(hi-mn)/R,fl=(lo-mn)/R;if(fh>.88||fl<.25)continue;const sc=Math.abs(fh-.84)+Math.abs(fl-.4);if(!b||sc<b.sc)b={st,N,min:mn,lmax:mx,sc}}}if(!b){const a=lax(hi);b={st:a.st,N:a.N,min:0,lmax:a.lmax}}return b})():null,ax=axes(maxV,R.length?R:[opt.fine?0:100],opt.fine,yr,opt.top?[.1,.3]:0);
  (()=>{/* thử nhiều cách đặt trục %: chọn cách mà đường % không đi qua vùng nhãn của bất kỳ cột nào */
@@ -478,7 +478,9 @@ document.addEventListener('click',e=>{const t=e.target;
  if(!t.closest||t.closest('details.ms'))return;
  if(S.open){S.open=null;document.querySelectorAll('details.ms[open]').forEach(x=>x.open=false)}});
 const TYopt=v=>Object.entries(TY).map(([k,n])=>`<option value="${k}" ${k===v?'selected':''}>${n}</option>`).join('');
-const PEopt=(pp,v)=>pp.map((x,i)=>`<option value="${i}" ${i===v?'selected':''}>${x.l}</option>`).join('');
+/* Bộ lọc và trục ghi kỳ ngắn: T12/26, Q4/26 (chốt 29/12/2026); Năm vẫn ghi 2026. Tiêu đề, thẻ số, chú thích giữ dạng đầy đủ */
+const kyN=t=>typeof t==='string'?t.replace(/^(\(?(?:T\d{1,2}|Q\d)\/)20(\d\d\)?)$/,'$1$2'):t;
+const PEopt=(pp,v)=>pp.map((x,i)=>`<option value="${i}" ${i===v?'selected':''}>${kyN(x.l)}</option>`).join('');
 const isDef=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const fgroup=(t,body,key,def)=>`<div class="fg"><div class="fgh"><span>${t}</span><button class="clr" data-clr="${key}" ${def?'disabled':''}>Xóa lọc</button></div><div class="fgb">${body}</div></div>`;
 /* độ rộng ô lọc theo nội dung (u: đơn vị, t: loại kỳ, p: kỳ, s: sắp xếp, c: so sánh) */
@@ -569,7 +571,7 @@ function chart23(id,labels,V,onCol,canCol){
     y:{stack:'v',stackWeight:2.2,offset:true,position:'left',min:0,max:a.lmax,ticks:{color:C.mut,stepSize:a.st,callback:v=>f(v)},grid:{color:C.grid},border:{display:false},title:{display:true,text:'CBNV cuối kỳ',color:C.mut}}}}}))}
 /* Nhãn số trên biểu đồ (chốt 18/12/2026, áp dụng 2.1–3.5): không dùng dấu chấm phân cách hàng nghìn cho gọn; trục và tooltip vẫn có dấu chấm */
 const fN=v=>v==null?'':String(Math.round(v));
-function wfChart(id,m,pl,cl){const steps=[['Kỳ trước',m.st,'t'],['Tuyển mới',m.h,'+'],['Điều chuyển đến',m.xi,'+'],['Nghỉ việc',-m.t||0,'-'],['Điều chuyển đi',-m.xo||0,'-'],['Cuối kỳ',m.en,'t']],XL=[['Kỳ trước','('+pl+')'],['Tuyển','mới'],['Điều','chuyển','đến'],['Nghỉ','việc'],['Điều','chuyển','đi'],['Cuối kỳ','('+cl+')']];
+function wfChart(id,m,pl,cl){const steps=[['Kỳ trước',m.st,'t'],['Tuyển mới',m.h,'+'],['Điều chuyển đến',m.xi,'+'],['Nghỉ việc',-m.t||0,'-'],['Điều chuyển đi',-m.xo||0,'-'],['Cuối kỳ',m.en,'t']],XL=[['Kỳ trước',kyN('('+pl+')')],['Tuyển','mới'],['Điều','chuyển','đến'],['Nghỉ','việc'],['Điều','chuyển','đi'],['Cuối kỳ',kyN('('+cl+')')]];
  let cum=0;const bars=[],lv=[];steps.forEach(([n,v,k])=>{if(k==='t'){bars.push([null,v]);cum=v}else{bars.push([cum,cum+v]);cum+=v}lv.push(cum)});
  const lo=Math.min(...lv,m.st),hi=Math.max(...lv,m.st),sp=Math.max(hi-lo,4),tot=Math.min(m.st,m.en),topV=hi+sp*.06,y0=Math.max(0,(tot-.85*topV)/.15);/* cắt trục nông: cột Kỳ trước / Cuối kỳ chiếm khoảng 85% chiều cao khung, giữ tính thực tế của số lớn */
  let st=5000,bst=null;for(const c of [1,2,5,10,20,50,100,200,500,1000,2000,5000]){const mn=Math.floor(y0/c)*c,mx=mn+Math.ceil((topV-mn)/c)*c,N=(mx-mn)/c,r=(tot-mn)/(mx-mn);if(N>=4&&N<=8&&(!bst||Math.abs(r-.85)<Math.abs(bst.r-.85)-1e-9))bst={c,r}}if(bst)st=bst.c;const a={st},ymin=Math.floor(y0/st)*st,ymax=topV;
@@ -824,7 +826,7 @@ function dynAx(nums,avg,minR,cap){const lo=Math.min(...nums,avg),hi=Math.max(...
   const st=[.05,.1,.2,.25,.5,1,2,2.5,5,10,20,50].find(x=>span/x<=8)||50,N=Math.max(4,Math.ceil(span/st-1e-9)),c=(lo+hi)/2;
   let mn=Math.max(0,Math.floor((c-N*st/2)/st+1e-9)*st),mx=mn+N*st;if(cap!=null&&mx>cap){mx=cap;mn=Math.max(0,mx-N*st)}while(mx<hi)mx+=st;while(mn>lo)mn-=st;return{mn,mx,st}}
 /* Đường chỉ số theo kỳ + đường ngang trung bình giai đoạn (nét đứt, nhãn "TB x") */
-function trendDyn(id,labels,vals,ns,o){const cv=document.getElementById(id);if(!cv)return;const nums=vals.filter(v=>v!=null),none=!nums.length;if(none)nums.push(0);/* không có số liệu: vẫn giữ trục kỳ */
+function trendDyn(id,labels,vals,ns,o){labels=labels.map(kyN);const cv=document.getElementById(id);if(!cv)return;const nums=vals.filter(v=>v!=null),none=!nums.length;if(none)nums.push(0);/* không có số liệu: vẫn giữ trục kỳ */
   const avg=nums.reduce((a,b)=>a+b,0)/nums.length,ax=dynAx(nums,avg,o.minR,o.cap),dg=ax.st<.1||ax.st===.25?2:ax.st<1?1:0,fs=labels.length>12?9:11,u=o.unit;
   const plug={id:'td',afterDatasetsDraw(ch){if(none)return;const x=ch.ctx,A=ch.chartArea,y=ch.scales.y,m=ch.getDatasetMeta(0).data;x.save();
     const py=y.getPixelForValue(avg);x.strokeStyle=C.avg;x.lineWidth=2;x.setLineDash([7,5]);x.beginPath();x.moveTo(A.left,py);x.lineTo(A.right,py);x.stroke();x.setLineDash([]);
