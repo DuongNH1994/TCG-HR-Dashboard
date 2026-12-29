@@ -8,6 +8,9 @@
 <meta name="description" content="Dashboard báo cáo dữ liệu nhân sự Tập đoàn TCG (dữ liệu giả lập) gồm định biên và biến động nhân sự, cơ cấu nhân sự và nghỉ việc. Người xem lọc theo đơn vị, kỳ, Back/Front, FTE, bấm cột để xem chi tiết và bấm đúp để khoan sâu. Giao diện biểu đồ cột, đường, tròn, thanh ngang trên nền sáng hoặc tối. HR analytics, HRIS.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
+/* nút chọn thâm niên tại tập đoàn / công ty */
+.tnsw{display:flex;align-items:center;gap:4px;margin:2px 0 6px;font-size:12px;color:var(--mut);white-space:nowrap}.tnsw span{margin-right:2px}.tnb{height:24px;padding:0 9px;font:inherit;color:var(--ink);background:#fff;border:1px solid #cfd5df;border-radius:6px;cursor:pointer}.tnb.on{background:#4a7bc4;border-color:#4a7bc4;color:#fff;font-weight:600}.tnb:disabled{opacity:.55;cursor:default}html.dark .tnb{background:#0f141c;color:#e6e9ef;border-color:#3a4252}html.dark .tnb.on{background:#4a7bc4;border-color:#4a7bc4;color:#fff}
+.g3d{align-items:stretch!important}.g3d>div{display:flex;flex-direction:column;min-width:0}.g3d .cv{margin-top:auto}
 /* nút thẻ Phân loại: PHẢI nằm trong tài liệu trang, không để ở khung ngoài */
 .chips{display:flex;gap:4px;align-items:center;user-select:none;-webkit-user-select:none;touch-action:none}.chips .vsep{display:block!important;width:1px!important;min-width:1px!important;height:26px!important;padding:0!important;border:0!important;border-radius:0!important;background:#cfd5df!important;margin:0 4px!important;flex:0 0 1px}html.dark .chips .vsep{background:#4a5468!important}.chip.sw{box-shadow:0 0 0 2px #9db8e6}.chip{height:34px;min-width:0;padding:0 7px;font:inherit;font-size:12.5px;color:var(--ink);background:#fff;border:1px solid #cfd5df;border-radius:8px;cursor:pointer;box-sizing:border-box}.chip:hover{border-color:#9aa6ba}.chip.on{background:#4a7bc4;border-color:#4a7bc4;color:#fff;font-weight:600}html.dark .chip{background:#0f141c;color:#e6e9ef;border-color:#3a4252}html.dark .chip.on{background:#4a7bc4;border-color:#4a7bc4;color:#fff}
 
@@ -702,12 +705,20 @@ const DAYM=m=>Math.min(Math.round(Date.UTC(2025,m+1,0)/864e5),TODAY);
 document.querySelector('.asof b').textContent=new Date(TODAY*864e5).toLocaleDateString('vi-VN',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric'});
 const AGE_L=['≤ 25','> 25 – 35','> 35 – 45','> 45 – 55','> 55'],TEN_L=['< 1 năm','1 – < 3 năm','3 – < 5 năm','5 – < 10 năm','≥ 10 năm'];
 const AGE_E=[20,26,36,46,56,66],TEN_E=[0,1,3,5,10,20];
+/* THÂM NIÊN TẠI TẬP ĐOÀN / CÔNG TY (pháp nhân), 29/12/2026. Chỉ dùng cho 3.6, 3.9, 5.3, 5.10.
+   coOf: công ty chứa toàn bộ phạm vi L (không có, vd xem Tất cả → khóa nút Công ty). cj: ngày gia nhập (lại) công ty tính đến ngày d. */
+const TN={};
+const coOf=L=>L.length?D.nodes.find(n=>n.l===1&&L.every(r=>n.ph.includes(r))):null;
+const cj=(i,d,co)=>{let j=D.emp[i][10];for(const x of D.xp)if(x[0]===i&&x[4]<=d&&x[4]>j&&co.ph.includes(x[2])&&!co.ph.includes(x[1]))j=x[4];return j};
+const tnC=(id,L)=>TN[id]==='c'&&!!coOf(L);
+const tnSw=(id,L)=>{const c=tnC(id,L),b=(v,t,on,off)=>`<button type="button" class="tnb${on?' on':''}" data-tn="${id}" data-v="${v}" aria-pressed="${on}" ${off?'disabled title="Chọn một công ty để xem"':''}>${t}</button>`;return `<div class="tnsw"><span>Thâm niên tại</span>${b('g','Tập đoàn',!c)}${b('c','Công ty',c,!coOf(L))}</div>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tn]');if(!b||b.disabled)return;TN[b.dataset.tn]=b.dataset.v;render()});
 /* Tổng hợp cơ cấu CBNV cuối kỳ của phạm vi L tại tháng m (đang làm: vào ≤ m và chưa nghỉ; phòng theo lịch sử điều chuyển) */
-function strucOf(L,m){const set=new Set(L),k=L.k,bm=k==null?3:k>>2,fm=k==null?3:k&3,end=DAYM(m);
-  const s={n:0,g:[0,0],ab:[0,0,0,0,0],as:0,td:[0,0,0,0,0],ab2:[0,0,0,0,0,0,0],hd:[0,0,0,0],ft:[0,0],tb:[0,0,0,0,0],ts:0,cd:new Array(D.cd.length).fill(0),cb:[0,0,0,0,0],bf:[0,0]};
+function strucOf(L,m){const set=new Set(L),k=L.k,bm=k==null?3:k>>2,fm=k==null?3:k&3,end=DAYM(m),co=coOf(L);
+  const s={n:0,g:[0,0],ab:[0,0,0,0,0],as:0,td:[0,0,0,0,0],ab2:[0,0,0,0,0,0,0],hd:[0,0,0,0],ft:[0,0],tb:[0,0,0,0,0],ts:0,tbc:[0,0,0,0,0],tsc:0,cd:new Array(D.cd.length).fill(0),cb:[0,0,0,0,0],bf:[0,0]};
   for(let i=0;i<D.emp.length;i++){const e=D.emp[i];if(e[1]>m||(e[2]>=0&&m>=e[2]))continue;const u=unitAt(i,m);if(!set.has(u))continue;const c=e[3],b=BFB[u][c];if(!(b&bm)||!(fm>>e[4]&1))continue;
     s.n++;s.g[e[5]]++;const ay=(end-e[6])/365.25,af=Math.floor(ay);s.ab[af<=25?0:af<=35?1:af<=45?2:af<=55?3:4]++;s.ab2[af<25?0:af>=50?6:Math.floor((af-25)/5)+1]++;s.as+=ay;s.td[e[7]]++;s.hd[e[8]]++;s.ft[e[4]]++;
-    const ty=(end-e[10])/365.25;s.tb[ty<1?0:ty<3?1:ty<5?2:ty<10?3:4]++;s.ts+=ty;s.cd[c]++;s.cb[e[9]]++;s.bf[b===2?1:0]++}
+    const ty=(end-e[10])/365.25;s.tb[ty<1?0:ty<3?1:ty<5?2:ty<10?3:4]++;s.ts+=ty;if(co){const tc=(end-cj(i,end,co))/365.25;s.tbc[tc<1?0:tc<3?1:tc<5?2:tc<10?3:4]++;s.tsc+=tc}s.cd[c]++;s.cb[e[9]]++;s.bf[b===2?1:0]++}
   return s}
 /* Biểu đồ tròn có lỗ: tổng CBNV ở giữa, nhãn tên / số lượng / % trên từng cung */
 function donut(id,labels,vals,cols,opt){opt=opt||{};const cv=document.getElementById(id);if(!cv)return;const tot=vals.reduce((a,b)=>a+b,0);
@@ -824,17 +835,17 @@ function pCS(){
    ${kpair('FTE',sF.ft[0],'#4a7bc4','Non-FTE',sF.ft[1],'#f47230',sF.n)}
    ${kpair('Back',sB.bf[0],'#8a94a6','Front',sB.bf[1],'#4a7bc4',sB.n)}</div>`;
   const pa=pcur(S.g.type),G=S.g;if(G.to>=pa.length)G.to=pa.length-1;if(G.from>G.to)G.from=G.to;
-  const per=pa.slice(G.from,G.to+1),st=per.map(p=>strucOf(L,p.e)),ns=st.map(x=>x.n),vT=st.map(x=>x.n?x.ts/x.n:null),rg=`từ ${per[0].l} đến ${per[per.length-1].l}`;
+  const per=pa.slice(G.from,G.to+1),st=per.map(p=>strucOf(L,p.e)),ns=st.map(x=>x.n),vT=st.map(x=>x.n?(tnC('h36',L)?x.tsc:x.ts)/x.n:null),rg=`từ ${per[0].l} đến ${per[per.length-1].l}`;
   const fT=fgroup('Kỳ',fld('Loại kỳ',`<select data-f="g.type">${TYopt(G.type)}</select>`)+fld('Từ',`<select data-f="g.from">${PEopt(pa,G.from)}</select>`)+fld('Đến',`<select data-f="g.to">${PEopt(pa,G.to)}</select>`),'g',isDef(G,DEF.g()));
   const lg=`<div class="lg"><span><i class="ln" style="border-top-color:${C.bl}"></i>Thâm niên trung bình</span><span><i class="ln" style="border-top-color:${C.avg};border-top-style:dashed"></i>Trung bình giai đoạn</span></div>`;
   const dis=['u5','e','q5','g'].every(x=>isDef(S[x],DEF[x]()))?'disabled':'';
   const h=`<div class="sec">Đặc điểm công việc</div><section class="panel"><div class="ph" style="justify-content:flex-end"><button class="clra" data-clrall="h3" ${dis}>Xóa tất cả lọc</button></div><div class="fbar">${unitGrp('u5',true)+qG('q5')}</div>
    <div class="fbar" style="margin-top:18px">${fU}</div>${kline}
-   <div class="g3d">${s3cell(T(6,'thâm niên'),s3cv('h36'),H)}${s3cell(T(7,'tình trạng hợp đồng'),s3cv('h37'),H)}${s3cell(T(8,'nhóm chức danh'),s3cv('h38'),H)}</div>
+   <div class="g3d"><div><h3 class="ct">${T(6,'thâm niên')}</h3>${tnSw('h36',L)}<div class="cv" style="height:${H}px">${s3cv('h36')}</div></div>${s3cell(T(7,'tình trạng hợp đồng'),s3cv('h37'),H)}${s3cell(T(8,'nhóm chức danh'),s3cv('h38'),H)}</div>
    <div class="fbar" style="margin-top:28px">${fT}</div>
-   <div><h3 class="ct">Biểu đồ 3.9: Thâm niên trung bình CBNV của ${nm} ${rg}</h3>${lg}<div class="cv" style="height:${H}px"><canvas id="h39"></canvas></div></div></section>`;
+   <div><h3 class="ct">Biểu đồ 3.9: Thâm niên trung bình CBNV của ${nm} ${rg}</h3>${tnSw('h36',L)}${lg}<div class="cv" style="height:${H}px"><canvas id="h39"></canvas></div></div></section>`;
   return{h,i(){const n=s.n,HC4=['#4a7bc4','#2a9d8f','#d9a21b','#7b8798'];
-    histo('h36',TEN_L2,s.tb,n?s.ts/n:0,TEN_E,v=>f(v,1)+' năm','Thâm niên (năm)',1);
+    histo('h36',TEN_L2,tnC('h36',L)?s.tbc:s.tb,n?(tnC('h36',L)?s.tsc:s.ts)/n:0,TEN_E,v=>f(v,1)+' năm','Thâm niên (năm)',1);
     /* Loại HĐLĐ: cùng kiểu thanh liền nhau, sắc xanh đậm → nhạt như 3.3 và 3.8 (thứ tự: không xác định thời hạn → thử việc) */
     /* thứ tự theo YCNV: Không xác định thời hạn, Xác định thời hạn, Thử việc, Thời vụ */
     hbar('h37',HD_ORD.map((j,i)=>({n:D.hd[j],v:s.hd[j],t:n,c:[dark(C.bl),C.bl,mix(C.bl,.35),mix(C.bl,.6)][i]})),{flush:1,raw:1});
@@ -1005,21 +1016,21 @@ function reasonRows(T,lm){/* gộp Tự nguyện và Manage out trong một danh
   if(lm===3&&T.pn)o.push({n:XPN,v:r[NLR],t:T.n,c:C.pn,j:NLR});return o.sort((p,q)=>q.v-p.v)}
 const lgS=it=>`<div class="lg">${it.map(([c,t,ln])=>ln?`<span><i class="ln" style="border-top-color:${c}${ln===2?';border-top-style:dashed':''}"></i>${t}</span>`:`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`;
 
-const cell5=(t,id,lg,lw)=>`<div class="c5"><h3 class="ct">${t}</h3>${lw?`<div class="lgs">${lg||'<div class="lg"></div>'}${lw.replace('class="lg"','class="lg gx" aria-hidden="true"')}</div>`:lg||''}<div class="cv" style="height:340px"><canvas id="${id}"></canvas></div></div>`;
+const cell5=(t,id,lg,lw,sw)=>`<div class="c5"><h3 class="ct">${t}</h3>${sw||''}${lw?`<div class="lgs">${lg||'<div class="lg"></div>'}${lw.replace('class="lg"','class="lg gx" aria-hidden="true"')}</div>`:lg||''}<div class="cv" style="height:340px"><canvas id="${id}"></canvas></div></div>`;
 /* 6 biểu đồ chi tiết của một phạm vi L tại một kỳ wp; X = danh sách [id canvas, số thứ tự] theo thứ tự: loại nghỉ, thâm niên, độ tuổi, nhóm chức danh, xếp loại, lý do */
 const DET1=[2,3,4,5,6,7].map(n=>['h5'+n,'5.'+n]),DET2=[9,10,11,12,13,14].map(n=>['h5'+n,'5.'+n]);
 function lvDet(X,L,lm,wp,nm){const T=TOV(L,lm,wp.s,wp.e),at=` của ${nm} tại ${wp.l}`,ti=(i,t)=>`Biểu đồ ${X[i][1]}: ${t}${at}`;
   const XLC=[dark(C.bl),C.bl,mix(C.bl,.45),mix(C.or,.35),C.or,'#b4bdca'],XLN=new Array(D.xl.length).fill(0);T.ls.forEach(i=>XLN[D.lk[i]]++);/* số người nghỉ theo bậc, để ẩn bậc = 0 khỏi chú thích */
   const T2=TOV(L,3,wp.s,wp.e),G2=[['Tự nguyện',T2.v,C.bl,'Tự nguyện'],['Manage out',T2.mo,C.or,'Manage out'],[XPN,T2.pn,C.pn,'Chuyển PN']];
   return{a:cell5(ti(0,'Cơ cấu nghỉ việc theo loại nghỉ'),X[0][0],L.length<NP?lgS(G2.filter(q=>q[1]).map(q=>[q[2],q[0]])):'',lgS(G2.map(q=>[q[2],q[0]]))),
-    b:`<div class="r5 r5b">${cell5(ti(1,'Nghỉ việc theo thâm niên'),X[1][0])}${cell5(ti(2,'Nghỉ việc theo độ tuổi'),X[2][0])}${cell5(ti(3,'Nghỉ việc theo nhóm chức danh'),X[3][0])}</div>
+    b:`<div class="r5 r5b">${cell5(ti(1,'Nghỉ việc theo thâm niên'),X[1][0],'','',tnSw(X[1][0],L))}${cell5(ti(2,'Nghỉ việc theo độ tuổi'),X[2][0])}${cell5(ti(3,'Nghỉ việc theo nhóm chức danh'),X[3][0])}</div>
    <div class="r5 r5c">${cell5(ti(4,'Nghỉ việc theo xếp loại gần nhất'),X[4][0],lgS(D.xl.map((t,i)=>[XLC[i],t]).filter((_,i)=>XLN[i]>0)),lgS(D.xl.map((t,i)=>[XLC[i],t])))}${cell5(ti(5,'Nghỉ việc theo nhóm lý do'),X[5][0],lgS([[C.bl,`Tự nguyện: ${f(T.v)} (${f(pc(T.v,T.n),1)}%)`],[C.or,`Manage out: ${f(T.mo)} (${f(pc(T.mo,T.n),1)}%)`],[C.pn,`${XPN}: ${f(T.pn)} (${f(pc(T.pn,T.n),1)}%)`]].filter((_,i)=>[T.v,T.mo,T.pn][i]>0)),lgS(['Tự nguyện','Manage out',XPN].map(t=>[C.bl,t+': 8.888 (88,8%)'])))}</div>`,
     i(){
     /* cơ cấu loại nghỉ không chịu thẻ Tự nguyện/Manage out: luôn hiện đủ 2 loại của kỳ đang xem */
     donut(X[0][0],G2.map(q=>q[0]),G2.map(q=>q[1]),G2.map(q=>q[2]),{raw:1,ct:'Tổng nghỉ việc',sl:G2.map(q=>q[3])});
     /* người nghỉ theo nấc (thuộc tính tại ngày nghỉ) */
     const tb=[0,0,0,0,0],ab=[0,0,0,0,0,0,0],cb=[0,0,0,0,0];let ts=0,as=0;
-    T.ls.forEach(i=>{const e=EMX(i),d=LVR[i][1],ty=(d-e[10])/365.25,ay=(d-e[6])/365.25,af=Math.floor(ay);tb[ty<1?0:ty<3?1:ty<5?2:ty<10?3:4]++;ts+=ty;ab[af<25?0:af>=50?6:Math.floor((af-25)/5)+1]++;as+=ay;cb[e[9]]++});
+    const co=tnC(X[1][0],L)&&coOf(L);T.ls.forEach(i=>{const e=EMX(i),d=LVR[i][1],ty=(d-(co?cj(i<NE?i:D.xp[i-NE][0],d,co):e[10]))/365.25,ay=(d-e[6])/365.25,af=Math.floor(ay);tb[ty<1?0:ty<3?1:ty<5?2:ty<10?3:4]++;ts+=ty;ab[af<25?0:af>=50?6:Math.floor((af-25)/5)+1]++;as+=ay;cb[e[9]]++});
     const n=T.n;
     /* Tạm bỏ đường tỷ lệ nghỉ việc của nhóm (21/12/2026); hàm histo5/hbar5/rateOf giữ lại để bật lại khi cần */
     histo(X[1][0],TEN_L2,tb,n?ts/n:0,TEN_E,v=>f(v,1)+' năm','Thâm niên (năm)',1);
