@@ -310,6 +310,12 @@ html.dark .k5 span{color:#aab3c2}html.dark .k5 b{color:#e6e9ef}html.dark .k5 sma
 #view .tnsw{justify-content:center}
 .g22 .cv,.g23 .cv,.g3w .cv,.g3d .cv,.r5 .cv{grid-row:3;margin:0!important}
 .r5+.r5{margin-top:18px!important}
+/* bề rộng cột: chọn để tên và ký hiệu ít dòng nhất ở mọi cỡ màn hình */
+.g3w{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr)!important}.g3d{grid-template-columns:minmax(0,.9fr) minmax(0,1.05fr) minmax(0,1.05fr)!important}
+.g23{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)!important}.g23:has(#h24){grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)!important}@media (max-width:1439px){#view .ct{font-size:13px;letter-spacing:-.2px}}.r5a{grid-template-columns:minmax(0,2.5fr) minmax(0,1fr)!important}.r5b{grid-template-columns:minmax(0,.94fr) minmax(0,1fr) minmax(0,1.16fr)!important}.r5c{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)!important}
+.r5c .lgs>.lg{gap:3px 6px;font-size:10.5px;letter-spacing:-.2px}.r5c .lgs>.lg span{gap:3px}
+/* 5.1|5.2, 5.8|5.9: chỉ một bên có ký hiệu → ký hiệu nằm ngay dưới tên, ngang dòng tên thứ 2 của bên kia; khung vẫn thẳng đáy */
+.r5a>.c5{display:flex!important;flex-direction:column}.r5a .cv{margin-top:auto!important}#view .r5a>.c5>.lg{align-self:stretch}
 .g3w{grid-template-columns:minmax(0,.78fr) minmax(0,1fr) minmax(0,1.22fr)}
 .r5a{grid-template-columns:minmax(0,2.8fr) minmax(0,1fr)}
 .r5a .lgs>.lg{gap:3px 6px;font-size:10.5px;letter-spacing:-.15px;flex-wrap:nowrap;white-space:nowrap}.r5a .lgs>.lg span{gap:3px}.r5a .lgs>.lg i{width:9px;height:9px}.r5a .lgs>.lg.gx{height:17px;overflow:hidden}
@@ -1041,7 +1047,7 @@ const DET1=[2,3,4,5,6,7].map(n=>['h5'+n,'5.'+n]),DET2=[9,10,11,12,13,14].map(n=>
 function lvDet(X,L,lm,wp,nm){const T=TOV(L,lm,wp.s,wp.e),at=` của ${nm} tại ${wp.l}`,ti=(i,t)=>`Biểu đồ ${X[i][1]}: ${t}${at}`;
   const XLC=[dark(C.bl),C.bl,mix(C.bl,.45),mix(C.or,.35),C.or,'#b4bdca'],XLN=new Array(D.xl.length).fill(0);T.ls.forEach(i=>XLN[D.lk[i]]++);/* số người nghỉ theo bậc, để ẩn bậc = 0 khỏi chú thích */
   const T2=TOV(L,3,wp.s,wp.e),G2=[['Tự nguyện',T2.v,C.bl,'Tự nguyện'],['Manage out',T2.mo,C.or,'Manage out'],[XPN,T2.pn,C.pn,'Chuyển PN']];
-  return{a:cell5(ti(0,'Cơ cấu nghỉ việc theo loại nghỉ'),X[0][0],L.length<NP?lgS(G2.filter(q=>q[1]).map(q=>[q[2],q[0]])):'',lgS(G2.map(q=>[q[2],q[0]]))),
+  return{a:cell5(ti(0,'Cơ cấu nghỉ việc theo loại nghỉ'),X[0][0])/* 5.2, 5.9 không có ký hiệu riêng: tên loại nghỉ đã ghi ngay trên từng lát */,
     b:`<div class="r5 r5b">${cell5(ti(1,'Nghỉ việc theo thâm niên'),X[1][0],'','',tnSw(X[1][0],L))}${cell5(ti(2,'Nghỉ việc theo độ tuổi'),X[2][0])}${cell5(ti(3,'Nghỉ việc theo nhóm chức danh'),X[3][0])}</div>
    <div class="r5 r5c">${cell5(ti(4,'Nghỉ việc theo xếp loại gần nhất'),X[4][0],lgS(D.xl.map((t,i)=>[XLC[i],t]).filter((_,i)=>XLN[i]>0)),lgS(D.xl.map((t,i)=>[XLC[i],t])))}${cell5(ti(5,'Nghỉ việc theo nhóm lý do'),X[5][0],lgS([[C.bl,`Tự nguyện: ${f(T.v)} (${f(pc(T.v,T.n),1)}%)`],[C.or,`Manage out: ${f(T.mo)} (${f(pc(T.mo,T.n),1)}%)`],[C.pn,`${XPN}: ${f(T.pn)} (${f(pc(T.pn,T.n),1)}%)`]].filter((_,i)=>[T.v,T.mo,T.pn][i]>0)),lgS(['Tự nguyện','Manage out',XPN].map(t=>[C.bl,t+': 8.888 (88,8%)'])))}</div>`,
     i(){
@@ -1146,7 +1152,7 @@ function morph(a,b){
 let GNAMES=null;const GMULTI=new Set();const PRX=/(?:T\d{1,2}|Q\d)\/\d\d|20\d\d/g;
 function giuCho(root){if(!GNAMES){const F='600 14px Inter,system-ui,sans-serif';GNAMES=[...new Set(D.nodes.map(n=>n.n))].sort((a,b)=>txtW(b,F)-txtW(a,F)).slice(0,8)}
  root.querySelectorAll('h3.ct').forEach(h=>{const t=h.textContent,m=/^(.*? của )(.+?)( (?:tại|từ) .*)$/.exec(t);if(!m)return;if(m[2].includes(', '))GMULTI.add(m[2]);
-  h.innerHTML=[t,...[...GNAMES,...GMULTI].map(n=>(m[1]+n+m[3]).replace(PRX,'T12/26'))].map((x,i)=>i?`<span class="gx" aria-hidden="true">${x}</span>`:`<span>${x}</span>`).join('')})}
+  /* chỉ giữ chỗ cho tên các đơn vị bấm vào được ngay ở hàng này (2.3, 2.7, 5.9–5.14); biểu đồ khác không giữ chỗ thừa */const gk={'2.3':'u2','2.7':'u4'}[(/Biểu đồ ([\d.]+)/.exec(t)||[])[1]]||(/Biểu đồ 5\.(9|1[0-4]):/.test(t)?'u52':null),gn=gk?kidsOf(selOf(S[gk])).map(q=>D.nodes[q].n):[];h.innerHTML=[t,...[m[2],...gn].map(n=>(m[1]+n+m[3]).replace(PRX,'T12/26'))].map((x,i)=>i?`<span class="gx" aria-hidden="true">${x}</span>`:`<span>${x}</span>`).join('')})}
 /* giữ nguyên trạng thái rê chuột sau khi vẽ lại: chú giải không biến mất rồi hiện lại */
 let MPOS=null;['pointermove','pointerdown'].forEach(q=>document.addEventListener(q,e=>{MPOS=e.pointerType==='mouse'?[e.clientX,e.clientY]:null},true));
 function giuChuot(){if(!MPOS)return;const el=document.elementFromPoint(...MPOS);const ch=el&&el.nodeName==='CANVAS'&&Chart.getChart(el);if(!ch)return;const r=el.getBoundingClientRect(),z=r.width/el.clientWidth||1,native=new MouseEvent('mousemove',{clientX:MPOS[0],clientY:MPOS[1]});try{ch._eventHandler({type:'mousemove',chart:ch,native,x:(MPOS[0]-r.left)/z,y:(MPOS[1]-r.top)/z})}catch(e){}}
