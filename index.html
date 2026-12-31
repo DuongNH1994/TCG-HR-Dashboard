@@ -315,6 +315,16 @@ html.dark .k5 span{color:#aab3c2}html.dark .k5 b{color:#e6e9ef}html.dark .k5 sma
 .g23{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)!important}.g23:has(#h24){grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)!important}.r5a{grid-template-columns:minmax(0,2.5fr) minmax(0,1fr)!important}.r5b{grid-template-columns:minmax(0,1fr) minmax(0,.98fr) minmax(0,1.12fr)!important}.r5c{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)!important}
 .g22{grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)!important}
 /* 5.2, 5.9 không có ký hiệu: tên luôn 2 dòng, ngang với tên + ký hiệu của 5.1, 5.8 */.r5a>.c5:last-child .ct{max-width:330px}
+/* THU KHOẢNG CÁCH (31/12/2026): giữa biểu đồ, hàng, phần lọc = 12px; giữa khung = 10px */
+#view .panel{padding:14px 12px 12px!important;margin-top:10px!important}
+#view .sec{margin:16px 0 8px!important}#view h1+.sec,#view .sec:first-child{margin-top:10px!important}
+#view .sec+.panel{margin-top:0!important}
+#view .g22,#view .g23,#view .g3w,#view .g3d,#view .r5{column-gap:12px!important}
+#view .r5+.r5{margin-top:12px!important}
+#view .panel>.ct{margin-top:12px!important}#view .rwx{margin-top:12px!important}#view .rwx .ct{margin-top:0!important}#view .fbar+.rwx{margin-top:10px!important}#view .panel>.fbar+div:not([class])>.ct:first-child,#view .panel>.fbar+div:not([class])>div>.ct:first-child,#view .panel>div:not([class])>.ct:first-child{margin-top:0!important}
+#view .fbar{margin:0 0 8px!important}#view .cv~.fbar,#view .g3w~.fbar,#view .g3d~.fbar{margin-top:12px!important}
+#view .kcs.k4,#view .kline{margin:0 0 10px!important}
+#view .fbar+.g22,#view .fbar+.g23,#view .fbar+.g3w,#view .kcs+.g23,#view .kcs+.r5,#view .fbar+.r5,#view .kline+.g3d{margin-top:10px!important}
 .r5c .c5>.lg{gap:3px 6px;font-size:10.5px;letter-spacing:-.2px}.r5c .c5>.lg span{gap:3px}
 /* 5.1|5.2, 5.8|5.9: chỉ một bên có ký hiệu → ký hiệu nằm ngay dưới tên, ngang dòng tên thứ 2 của bên kia; khung vẫn thẳng đáy */
 .r5a>.c5{display:flex!important;flex-direction:column}.r5a .cv{margin-top:auto!important}#view .r5a>.c5>.lg{align-self:stretch}
@@ -942,7 +952,7 @@ function pNK(){
    <div class="g3w">${s3cell(T(1,'giới tính'),s3cv('h31'),H)}${s3cell(T(2,'độ tuổi'),s3cv('h32'),H)}${s3cell(T(3,'trình độ'),s3cv('h33'),H)}</div>
    <div class="fbar" style="margin-top:28px">${fT}</div>
    <div><div><h3 class="ct">Biểu đồ 3.4: Độ tuổi trung bình CBNV của ${nm} ${rg}</h3>${lg('Tuổi trung bình')}<div class="cv" style="height:${H}px"><canvas id="h34"></canvas></div></div>
-   <div style="margin-top:20px"><h3 class="ct">Biểu đồ 3.5: Tỷ lệ CBNV có trình độ đại học trở lên của ${nm} ${rg}</h3>${lg('Tỷ lệ đại học trở lên')}<div class="cv" style="height:${H}px"><canvas id="h35"></canvas></div></div></div></section>`;
+   <div style="margin-top:12px"><h3 class="ct">Biểu đồ 3.5: Tỷ lệ CBNV có trình độ đại học trở lên của ${nm} ${rg}</h3>${lg('Tỷ lệ đại học trở lên')}<div class="cv" style="height:${H}px"><canvas id="h35"></canvas></div></div></div></section>`;
   return{h,i(){const tdC=[mix(C.bl,.65),mix(C.bl,.45),mix(C.bl,.25),C.bl,dark(C.bl)];
     donut('h31',D.gt,s.g,[C.bl,C.or],{raw:1});
     histo('h32',AGE_L2,s.ab2,s.n?s.as/s.n:0,AGE_E2,v=>f(v,1)+' tuổi','Độ tuổi',1);
