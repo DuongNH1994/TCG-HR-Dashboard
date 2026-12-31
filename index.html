@@ -558,7 +558,7 @@ if(S.cu!=null&&!kids.includes(S.cu))S.cu=null;
  const t3c=`Biểu đồ 2.3: Định biên, số lượng CBNV cuối kỳ và tỷ lệ lấp đầy định biên theo chức danh của ${cuN} tại ${k.l}`;
  const sortC='';
  const lgc=`<div class="lg"><span><i style="background:${C.gr};border:1px solid ${C.grb};box-sizing:border-box"></i>Định biên</span><span><i style="background:${C.bl}"></i>CBNV cuối kỳ</span><span><b style="color:${C.up}">Thừa</b> / <b style="color:${C.dn}">Thiếu</b> so với định biên</span></div>`;
- const h22=panel('THEO ĐƠN VỊ',unitGrp('u2',false)+p2+qG('q2')+fgroup('Sắp xếp',fld('Đơn vị',srtSel('sb',[['d','Định biên'],['c','CBNV'],['r','Lấp đầy (%)']]))+fld('Chức danh',srtSel('sc',[['d','Định biên'],['c','CBNV'],['x','Chênh lệch'],['r','Lấp đầy (%)']])),'sbsc',isDef(S.sb,DEF.sb())&&isDef(S.sc,DEF.sc()))+sortC,'',t2,'h22',crumb('b',S.trB,nm2,kids.every(id=>D.nodes[id].l>=3)?'Bấm vào cột để xem chức danh bên phải · Cấp nhỏ nhất':'Bấm vào cột để xem chức danh bên phải · Bấm đúp để khoan sâu'),lgf(kc?k.l:'',kc?kc.l:'')).replace('style="height:340px"><canvas id="h22">',`style="height:${cdH}px"><canvas id="h22">`).replace('<h3 class="ct">','<div class="g22"><div><h3 class="ct">').replace(/<\/section>$/,`</div><div><h3 class="ct">${t3c}</h3>${lgc}<div class="cv" style="height:${cdH}px"><canvas id="h22cd"></canvas></div></div></div></section>`);
+ const h22=panel('THEO ĐƠN VỊ',unitGrp('u2',false)+p2+qG('q2')+sortC,'',t2,'h22',crumb('b',S.trB,nm2,kids.every(id=>D.nodes[id].l>=3)?'Bấm vào cột để xem chức danh bên phải · Cấp nhỏ nhất':'Bấm vào cột để xem chức danh bên phải · Bấm đúp để khoan sâu'),lgf(kc?k.l:'',kc?kc.l:'')).replace('style="height:340px"><canvas id="h22">',`style="height:${cdH}px"><canvas id="h22">`).replace('<h3 class="ct">','<div class="g22"><div><h3 class="ct">').replace(/<\/section>$/,`</div><div><h3 class="ct">${t3c}</h3>${lgc}<div class="cv" style="height:${cdH}px"><canvas id="h22cd"></canvas></div></div></div></section>`);
  
  return{h:`<h1>(2) Định biên và Biến động nhân sự</h1><div class="sec">Định biên</div>`+panel('THEO THỜI GIAN',unitGrp('u1',true)+p1+qG('q1'),c1,t1,'h21',crumb('a',S.trA,alab(S.a),S.a.type==='M'?'Tháng là cấp nhỏ nhất':'Bấm đúp vào cột để khoan sâu'),lgf('','',true))+h22,
  i(){const mkc=(id,lb,Ls,m,dr,mc)=>{const V=Ls.map((L,i)=>val(L,m[i]));const Dd=V.map(v=>v?v.d:null),Cc=V.map(v=>v?v.c:null),lab=()=>'';
@@ -668,7 +668,7 @@ function pBD(){const sel3=selOf(S.u3),sel4=selOf(S.u4),L3=FL(scopeOf(sel3),S.q3)
  if(S.wu!=null&&!kids.includes(S.wu))S.wu=null;const wuN=S.wu!=null?D.nodes[S.wu].n:nm4,wuL=S.wu!=null?FL(D.nodes[S.wu].ph,S.q4):L4;
  const p4s=fgroup('Sắp xếp',fld('Đơn vị',srtSel('sd',[['c','CBNV'],['d','Thay đổi'],['r','Thay đổi (%)']])),'sd',isDef(S.sd,DEF.sd()));
  const lowest=kids.every(id=>D.nodes[id].l>=3);
- const h24=panel('THEO ĐƠN VỊ',unitGrp('u4',false)+p4+qG('q4')+p4s,'',t4,'h24',crumb('d',S.trD,nm4,'Bấm vào cột để xem chi tiết bên phải'+(lowest?'':' · Bấm đúp để khoan sâu')),lgf2(kc?k.l:'',kc?kc.l:'')).replace('<h3 class="ct">','<div class="g23"><div><h3 class="ct">').replace(/<\/section>$/,`</div><div><h3 class="ct">Biểu đồ 2.7: Chi tiết biến động của ${wuN} tại ${k.l}</h3>${lgwf()}<div class="cv" style="height:340px"><canvas id="h24wf"></canvas></div></div></div></section>`);
+ const h24=panel('THEO ĐƠN VỊ',unitGrp('u4',false)+p4+qG('q4'),'',t4,'h24',crumb('d',S.trD,nm4,'Bấm vào cột để xem chi tiết bên phải'+(lowest?'':' · Bấm đúp để khoan sâu')),lgf2(kc?k.l:'',kc?kc.l:'')).replace('<h3 class="ct">','<div class="g23"><div><h3 class="ct">').replace(/<\/section>$/,`</div><div><h3 class="ct">Biểu đồ 2.7: Chi tiết biến động của ${wuN} tại ${k.l}</h3>${lgwf()}<div class="cv" style="height:340px"><canvas id="h24wf"></canvas></div></div></div></section>`);
  return{h:`<div class="sec">Biến động nhân sự</div>`+h23+h24,
  i(){const mk=(id,lb,Ls,ps,dr,mc)=>{const V=Ls.map((L,i)=>chg(L,ps[i])),lab=()=>'';
    const bars=id==='h23'?[{name:'CBNV cuối kỳ',data:V.map(v=>v?v.c:null),color:C.bl,txt:C.bl,tip:i=>V[i]?['CBNV cuối kỳ: '+f(V[i].c),'Thay đổi: '+sg(V[i].d)].concat(V[i].r==null?['Tỷ lệ thay đổi: —']:[]):['Không có dữ liệu'],border:ps.map(p=>p.s===S.wf.s&&p.e===S.wf.e?C.or:C.bl),bw:ps.map(p=>p.s===S.wf.s&&p.e===S.wf.e?3:0),dl:i=>V[i]?{t:sg(V[i].d),c:V[i].d>0?C.up:V[i].d<0?C.dn:C.mut,t2:V[i].r==null?'—':''}:null}]
@@ -1079,7 +1079,7 @@ function pNV2(){
   const dis=['u52','p52','q52','s52'].every(x=>isDef(S[x],DEF[x]()))?'disabled':'',sf=x=>kc?` (${x.l})`:'';
   const lg=lgS((kc?[[mix(C.bl,.58),'Nghỉ việc'+sf(kc)]]:[]).concat([[C.bl,'Nghỉ việc'+sf(k)]],kc?[[C.old,'% Tỷ lệ nghỉ việc'+sf(kc),2]]:[],[[C.or,'% Tỷ lệ nghỉ việc'+sf(k),1]]));
   const h=`<section class="panel"><div class="ph"><button class="clra" data-clrall="h58" ${dis}>Xóa tất cả lọc</button></div>
-   <div class="fbar">${unitGrp('u52',false)+fK+qG5('q52')+fS}</div>
+   <div class="fbar">${unitGrp('u52',false)+fK+qG5('q52')}</div>
    ${crumb5('b',S.tr52,nm,'Bấm vào cột để xem chi tiết đơn vị'+(low?' · Cấp nhỏ nhất':' · Bấm đúp để khoan sâu'))}
    <div class="r5 r5a">${cell5(`Biểu đồ 5.8: Số lượng nghỉ việc và tỷ lệ nghỉ việc của ${nm} tại ${k.l}${kc?' so với '+kc.l:''}`,'h58',lg)}
      ${dt.a}</div>
