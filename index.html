@@ -297,6 +297,23 @@ html.dark .k5 span{color:#aab3c2}html.dark .k5 b{color:#e6e9ef}html.dark .k5 sma
 </style>
 </head>
 <body>
+<style>
+/* CĂN HÀNG (31/12/2026): mọi hàng biểu đồ dùng chung 3 nấc (subgrid): 1 tên | 2 ký hiệu | 3 khung → mép trên từng nấc và khung luôn thẳng nhau */
+.g22,.g23,.g3w,.g3d,.r5{grid-template-rows:auto auto auto;row-gap:0!important;align-items:stretch!important;margin-top:12px!important}
+.g22>div,.g23>div,.g3w>div,.g3d>div,.r5>.c5{display:grid!important;grid-row:1/4;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);min-width:0}
+#view .g22 .ct,#view .g23 .ct,#view .g3w .ct,#view .g3d .ct,#view .r5 .ct{grid-row:1;align-self:start;min-height:0;margin:0 0 4px}
+#view .ct{line-height:1.36;text-align:left;font-size:13.5px;letter-spacing:-.15px}
+.g22 .lg,.g23 .lg,.g3w .lg,.g3d .lg,.r5 .lg{min-height:0}
+.g22>div>.lg,.g23>div>.lg,.g3w>div>.lg,.g3d>div>.lg,.c5>.lg,.c5>.lgs,#view .tnsw{grid-row:2;align-self:start;margin:0 0 6px!important}
+.lgs{margin:0 0 6px}.lgs>.lg{margin:0!important}
+.lg{gap:3px 14px;line-height:17px}
+#view .tnsw{justify-content:center}
+.g22 .cv,.g23 .cv,.g3w .cv,.g3d .cv,.r5 .cv{grid-row:3;margin:0!important}
+.r5+.r5{margin-top:18px!important}
+.g3w{grid-template-columns:minmax(0,.78fr) minmax(0,1fr) minmax(0,1.22fr)}
+.r5a{grid-template-columns:minmax(0,2.8fr) minmax(0,1fr)}
+.r5a .lgs>.lg{gap:3px 6px;font-size:10.5px;letter-spacing:-.15px;flex-wrap:nowrap;white-space:nowrap}.r5a .lgs>.lg span{gap:3px}.r5a .lgs>.lg i{width:9px;height:9px}.r5a .lgs>.lg.gx{height:17px;overflow:hidden}
+</style>
 <style>.clra.inbar.ico{padding:0!important}.clra.ico{width:32px;min-width:0;padding:0!important;font-size:17px;line-height:1;text-align:center}.fbar:has(>.ico){gap:5px!important}.fbar:has(>.ico) .fg{padding-left:5px!important;padding-right:5px!important}.fbar:has(>.ico) .fgb{gap:4px}.fbar:has(>.ico) .chips{gap:3px}.fbar:has(>.ico) .chip{padding-left:5px!important;padding-right:5px!important}.fbar:has(>.ico) .vsep{margin-left:2px;margin-right:2px}</style>
 
 <div class="app">
