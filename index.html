@@ -302,7 +302,7 @@ html.dark .k5 span{color:#aab3c2}html.dark .k5 b{color:#e6e9ef}html.dark .k5 sma
 .g22,.g23,.g3w,.g3d,.r5{grid-template-rows:auto auto auto;row-gap:0!important;align-items:stretch!important;margin-top:12px!important}
 .g22>div,.g23>div,.g3w>div,.g3d>div,.r5>.c5{display:grid!important;grid-row:1/4;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);min-width:0}
 #view .g22 .ct,#view .g23 .ct,#view .g3w .ct,#view .g3d .ct,#view .r5 .ct{grid-row:1;align-self:start;min-height:0;margin:0 0 4px}
-#view .ct{line-height:1.36;text-align:left;font-size:13.5px;letter-spacing:-.15px}
+#view .ct{line-height:18px;text-align:left;font-size:13.5px;letter-spacing:-.15px}
 .g22 .lg,.g23 .lg,.g3w .lg,.g3d .lg,.r5 .lg{min-height:0}
 .g22>div>.lg,.g23>div>.lg,.g3w>div>.lg,.g3d>div>.lg,.c5>.lg,.c5>.lgs,#view .tnsw{grid-row:2;align-self:start;margin:0 0 6px!important}
 .lgs{margin:0 0 6px}.lgs>.lg{margin:0!important}
@@ -311,9 +311,11 @@ html.dark .k5 span{color:#aab3c2}html.dark .k5 b{color:#e6e9ef}html.dark .k5 sma
 .g22 .cv,.g23 .cv,.g3w .cv,.g3d .cv,.r5 .cv{grid-row:3;margin:0!important}
 .r5+.r5{margin-top:18px!important}
 /* bề rộng cột: chọn để tên và ký hiệu ít dòng nhất ở mọi cỡ màn hình */
-.g3w{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr)!important}.g3d{grid-template-columns:minmax(0,.9fr) minmax(0,1.05fr) minmax(0,1.05fr)!important}
-.g23{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)!important}.g23:has(#h24){grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)!important}@media (max-width:1439px){#view .ct{font-size:13px;letter-spacing:-.2px}}.r5a{grid-template-columns:minmax(0,2.5fr) minmax(0,1fr)!important}.r5b{grid-template-columns:minmax(0,.94fr) minmax(0,1fr) minmax(0,1.16fr)!important}.r5c{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)!important}
-.r5c .lgs>.lg{gap:3px 6px;font-size:10.5px;letter-spacing:-.2px}.r5c .lgs>.lg span{gap:3px}
+.g3w{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important}.g3d{grid-template-columns:minmax(0,.9fr) minmax(0,1.05fr) minmax(0,1.05fr)!important}
+.g23{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)!important}.g23:has(#h24){grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)!important}.r5a{grid-template-columns:minmax(0,2.5fr) minmax(0,1fr)!important}.r5b{grid-template-columns:minmax(0,1fr) minmax(0,.98fr) minmax(0,1.12fr)!important}.r5c{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)!important}
+.g22{grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)!important}
+/* 5.2, 5.9 không có ký hiệu: tên luôn 2 dòng, ngang với tên + ký hiệu của 5.1, 5.8 */.r5a>.c5:last-child .ct{max-width:330px}
+.r5c .c5>.lg{gap:3px 6px;font-size:10.5px;letter-spacing:-.2px}.r5c .c5>.lg span{gap:3px}
 /* 5.1|5.2, 5.8|5.9: chỉ một bên có ký hiệu → ký hiệu nằm ngay dưới tên, ngang dòng tên thứ 2 của bên kia; khung vẫn thẳng đáy */
 .r5a>.c5{display:flex!important;flex-direction:column}.r5a .cv{margin-top:auto!important}#view .r5a>.c5>.lg{align-self:stretch}
 .g3w{grid-template-columns:minmax(0,.78fr) minmax(0,1fr) minmax(0,1.22fr)}
@@ -1041,7 +1043,7 @@ function reasonRows(T,lm){/* gộp Tự nguyện và Manage out trong một danh
   if(lm===3&&T.pn)o.push({n:XPN,v:r[NLR],t:T.n,c:C.pn,j:NLR});return o.sort((p,q)=>q.v-p.v)}
 const lgS=it=>`<div class="lg">${it.map(([c,t,ln])=>ln?`<span><i class="ln" style="border-top-color:${c}${ln===2?';border-top-style:dashed':''}"></i>${t}</span>`:`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`;
 
-const cell5=(t,id,lg,lw,sw)=>`<div class="c5"><h3 class="ct">${t}</h3>${sw||''}${lw?`<div class="lgs">${lg||'<div class="lg"></div>'}${lw.replace('class="lg"','class="lg gx" aria-hidden="true"')}</div>`:lg||''}<div class="cv" style="height:340px"><canvas id="${id}"></canvas></div></div>`;
+const cell5=(t,id,lg,lw,sw)=>`<div class="c5"><h3 class="ct">${t}</h3>${sw||''}${lg||''}<div class="cv" style="height:340px"><canvas id="${id}"></canvas></div></div>`;
 /* 6 biểu đồ chi tiết của một phạm vi L tại một kỳ wp; X = danh sách [id canvas, số thứ tự] theo thứ tự: loại nghỉ, thâm niên, độ tuổi, nhóm chức danh, xếp loại, lý do */
 const DET1=[2,3,4,5,6,7].map(n=>['h5'+n,'5.'+n]),DET2=[9,10,11,12,13,14].map(n=>['h5'+n,'5.'+n]);
 function lvDet(X,L,lm,wp,nm){const T=TOV(L,lm,wp.s,wp.e),at=` của ${nm} tại ${wp.l}`,ti=(i,t)=>`Biểu đồ ${X[i][1]}: ${t}${at}`;
@@ -1152,7 +1154,7 @@ function morph(a,b){
 let GNAMES=null;const GMULTI=new Set();const PRX=/(?:T\d{1,2}|Q\d)\/\d\d|20\d\d/g;
 function giuCho(root){if(!GNAMES){const F='600 14px Inter,system-ui,sans-serif';GNAMES=[...new Set(D.nodes.map(n=>n.n))].sort((a,b)=>txtW(b,F)-txtW(a,F)).slice(0,8)}
  root.querySelectorAll('h3.ct').forEach(h=>{const t=h.textContent,m=/^(.*? của )(.+?)( (?:tại|từ) .*)$/.exec(t);if(!m)return;if(m[2].includes(', '))GMULTI.add(m[2]);
-  /* chỉ giữ chỗ cho tên các đơn vị bấm vào được ngay ở hàng này (2.3, 2.7, 5.9–5.14); biểu đồ khác không giữ chỗ thừa */const gk={'2.3':'u2','2.7':'u4'}[(/Biểu đồ ([\d.]+)/.exec(t)||[])[1]]||(/Biểu đồ 5\.(9|1[0-4]):/.test(t)?'u52':null),gn=gk?kidsOf(selOf(S[gk])).map(q=>D.nodes[q].n):[];h.innerHTML=[t,...[m[2],...gn].map(n=>(m[1]+n+m[3]).replace(PRX,'T12/26'))].map((x,i)=>i?`<span class="gx" aria-hidden="true">${x}</span>`:`<span>${x}</span>`).join('')})}
+  /* KHÔNG giữ sẵn dòng nào (31/12/2026): tên dài thì tự xuống dòng, ký hiệu và khung nhảy theo */h.innerHTML=`<span>${t}</span>`})}
 /* giữ nguyên trạng thái rê chuột sau khi vẽ lại: chú giải không biến mất rồi hiện lại */
 let MPOS=null;['pointermove','pointerdown'].forEach(q=>document.addEventListener(q,e=>{MPOS=e.pointerType==='mouse'?[e.clientX,e.clientY]:null},true));
 function giuChuot(){if(!MPOS)return;const el=document.elementFromPoint(...MPOS);const ch=el&&el.nodeName==='CANVAS'&&Chart.getChart(el);if(!ch)return;const r=el.getBoundingClientRect(),z=r.width/el.clientWidth||1,native=new MouseEvent('mousemove',{clientX:MPOS[0],clientY:MPOS[1]});try{ch._eventHandler({type:'mousemove',chart:ch,native,x:(MPOS[0]-r.left)/z,y:(MPOS[1]-r.top)/z})}catch(e){}}
@@ -1167,7 +1169,10 @@ function setView(h){const v=$('#view');if(PGV!==S.page){GMULTI.clear();v.innerHT
    Màn lớn giữ 340px (2.2, 2.3: 540px); màn thấp tự giảm, không thấp hơn mức còn đọc được. Chỉ phụ thuộc cỡ màn hình và bố cục giữ chỗ, không phụ thuộc dữ liệu nên bấm/khoan sâu không làm đổi chiều cao. */
 const HMIN=260,HMAX=340,CDFLOOR=D.cd.length*13+CDPAD;
 const viewH=()=>document.querySelector('.main').clientHeight;
-function fitH(){const zf=Math.min(1,availW()/BASEW),av=viewH()/zf-10;
+/* Tên biểu đồ cùng hàng: chọn cỡ chữ (13,5 → 12px, chung cả hàng) sao cho ít dòng nhất, để không có khoảng trống giữa tên và ký hiệu/khung */
+function canTen(){const rows=new Map();document.querySelectorAll('#view h3.ct').forEach(h=>{const r=h.closest('.g22,.g23,.g3w,.g3d,.r5')||h;rows.has(r)?rows.get(r).push(h):rows.set(r,[h])});
+ rows.forEach(hs=>{const set=v=>hs.forEach(h=>h.style.fontSize=v+'px'),n=()=>Math.max(...hs.map(h=>Math.round(h.offsetHeight/18)));set(13.5);const a=n();if(a<2)return;set(12);const b=n();if(b>=a){set(13.5);return}for(let v=13.25;v>12;v-=.25){set(v);if(n()===b)return}set(12)})}
+function fitH(){canTen();const zf=Math.min(1,availW()/BASEW),av=viewH()/zf-10;
  const cs=[...document.querySelectorAll('#view .cv')].filter(c=>c.querySelector('canvas')),ov=c=>{const p=c.closest('.c5')||c.parentElement,h=p.querySelector('h3.ct'),cr=c.closest('.panel').querySelector('.crumb'),t=c.getBoundingClientRect().top;if(!h)return 0;const ht=h.getBoundingClientRect().top;/* hàng đầu ngay dưới thanh khoan sâu: tính từ thanh này */return cr&&ht-cr.getBoundingClientRect().bottom<60?t-cr.getBoundingClientRect().top:t-ht},cd=c=>/^h22/.test(c.querySelector('canvas').id);
  const a=cs.filter(c=>!cd(c)),b=cs.filter(cd),h=(l,lo,hi)=>Math.round(Math.max(lo,Math.min(hi,av-Math.max(0,...l.map(ov)))));
  const Ha=h(a,HMIN,HMAX),Hb=h(b,CDFLOOR,CDMAX);a.forEach(c=>c.style.height=Ha+'px');b.forEach(c=>c.style.height=Hb+'px')}
