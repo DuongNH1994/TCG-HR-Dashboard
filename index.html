@@ -547,7 +547,7 @@ function pHC(){const sel1=selOf(S.u1),sel2=selOf(S.u2),L1=FL(scopeOf(sel1),S.q1)
  const c1=K4(kcard('Năm hiện tại (2026)',yv(L1,1)),kcard(P1?`Kỳ trước (${P1.l})`:'Kỳ trước',v1(P1)),kcard(`Kỳ lựa chọn (${C1.l})`,v1(C1)),kcard(N1?`Kỳ tiếp theo (${N1.l})`:'Kỳ tiếp theo',v1(N1)));
  const ci=S.b.per,pvK=pb[ci-1],cuK=pb[ci],nxK=pb[ci+1],vOf=q=>q?(mY==='Y'?yv(L2,pb.indexOf(q)):val(L2,q.e)):null;
  const c2=K4(kcard('Năm hiện tại (2026)',yv(L2,1)),kcard(pvK?`Kỳ trước (${pvK.l})`:'Kỳ trước',vOf(pvK)),kcard(`Kỳ lựa chọn (${cuK.l})`,vOf(cuK)),kcard(nxK?`Kỳ tiếp theo (${nxK.l})`:'Kỳ tiếp theo',vOf(nxK)));
- const crumb=(key,trail,cur,hint)=>`<div class="crumb"><span class="cic">⤵</span>${trail.length?`<button class="cbk" data-cr="${key}.${trail.length-1}">← Quay lại</button>`:''}${trail.map((t,i)=>`<button data-cr="${key}.${i}">${t.label}</button><span>›</span>`).join('')}<b>${cur}</b><span class="hint">${hint}</span></div>`;
+ const crumb=()=>'';/* đã bỏ dòng xanh khoan sâu (31/12/2026); quay lại bằng bộ lọc */
  const alab=st=>{const pp=periods(st.type);return TY[st.type]+' '+pp[st.from].l+(st.from===st.to?'':'–'+pp[st.to].l)};
  const panel=(ti,filters,cards,title,cid,cr,lg)=>`<section class="panel"><div class="ph"><h2>${ti}</h2>${(()=>{const k=cid==='h21'?['u1','a','q1']:['u2','b','sb','sc','q2'],d=k.every(x=>isDef(S[x],DEF[x]()));return `<button class="clra" data-clrall="${cid}" ${d?'disabled':''}>Xóa tất cả lọc</button>`})()}</div><div class="fbar">${filters}</div>${cards}${cr}<h3 class="ct">${title}</h3>${lg}<div class="cv" style="height:340px"><canvas id="${cid}"></canvas></div></section>`;
 if(S.cu!=null&&!kids.includes(S.cu))S.cu=null;
@@ -658,7 +658,7 @@ function pBD(){const sel3=selOf(S.u3),sel4=selOf(S.u4),L3=FL(scopeOf(sel3),S.q3)
  const pl=(t,i)=>i>0?periods(t)[i-1].l:{Y:'2024',Q:'Q4/24',M:'T12/24'}[t];
  const nx=periods(S.d.type)[ci+1];
  const c4=K4(kcard2('Năm hiện tại (2026)',chg(L4,PY[1]),'2025','2026'),kcard2(pv?`Kỳ trước (${pv.l})`:'Kỳ trước',pv?chg(L4,pv):null,pv?pl(S.d.type,ci-1):'',pv?pv.l:''),kcard2(`Kỳ lựa chọn (${cu.l})`,chg(L4,cu),pl(S.d.type,ci),cu.l),kcard2(nx?`Kỳ tiếp theo (${nx.l})`:'Kỳ tiếp theo',nx?chg(L4,nx):null,nx?cu.l:'',nx?nx.l:''));
- const crumb=(key,trail,cur,hint)=>`<div class="crumb"><span class="cic">⤵</span>${trail.length?`<button class="cbk" data-cr2="${key}.${trail.length-1}">← Quay lại</button>`:''}${trail.map((t,i)=>`<button data-cr2="${key}.${i}">${t.label}</button><span>›</span>`).join('')}<b>${cur}</b><span class="hint">${hint}</span></div>`;
+ const crumb=()=>'';/* đã bỏ dòng xanh khoan sâu (31/12/2026); quay lại bằng bộ lọc */
  const alab=st=>{const pp=periods(st.type);return TY[st.type]+' '+pp[st.from].l+(st.from===st.to?'':'–'+pp[st.to].l)};
  const panel=(ti,filters,cards,title,cid,cr,lg)=>{const kk=CLR[cid],d=[kk[0],kk[1],QK[cid]].every(x=>isDef(S[x],DEF[x]()));return `<section class="panel"><div class="ph"><h2>${ti}</h2><button class="clra" data-clrall="${cid}" ${d?'disabled':''}>Xóa tất cả lọc</button></div><div class="fbar">${filters}</div>${cards}${cr}<h3 class="ct">${title}</h3>${lg}<div class="cv" style="height:340px"><canvas id="${cid}"></canvas></div></section>`};
  const wl=(t,p)=>p.l;if(!S.wf||S.wf.s<per[0].s||S.wf.e>per[per.length-1].e||periods(S.c.type).findIndex(q=>q.s===S.wf.s&&q.e===S.wf.e)<0){const q=per[per.length-1];S.wf={s:q.s,e:q.e,l:wl(S.c.type,q)}}const wp=S.wf,wi=periods(S.c.type).findIndex(q=>q.s===wp.s&&q.e===wp.e);
@@ -954,7 +954,7 @@ const rt0=v=>v&&v.rt==null&&v.n>0;/* có người nghỉ nhưng CBNV bình quân
 RNG.p51=1;TRK.p51='tr51';CLR.h51=['u51','p51','tr51'];QK.h51='q51';
 const qG5=k=>fgroup('Phân loại',`<div class="chips">${chip(k,'bf',0,'Back')}${chip(k,'bf',1,'Front')}<span class="vsep"></span>${chip(k,'ft',0,'FTE')}${chip(k,'ft',1,'Non-FTE')}<span class="vsep"></span>${chip(k,'lt',0,'Tự nguyện')}${chip(k,'lt',1,'Manage out')}</div>`,k,isDef(S[k],DEF[k]()));
 const fp2=v=>f(v,2)+'%';
-const crumb5=(key,trail,cur,hint)=>`<div class="crumb"><span class="cic">⤵</span>${trail.length?`<button class="cbk" data-cr5="${key}.${trail.length-1}">← Quay lại</button>`:''}${trail.map((t,i)=>`<button data-cr5="${key}.${i}">${t.label}</button><span>›</span>`).join('')}<b>${cur}</b><span class="hint">${hint}</span></div>`;
+const crumb5=()=>'';/* đã bỏ dòng xanh khoan sâu (31/12/2026); quay lại bằng bộ lọc */
 /* Tỷ lệ nghỉ việc của CBNV từng nấc/nhóm = người nghỉ của nấc (thuộc tính tại ngày nghỉ) / ((CBNV nấc cuối kỳ trước + CBNV nấc cuối kỳ)/2) */
 const rateOf=(c,a,b)=>c.map((x,j)=>{const av=(a[j]+b[j])/2;return av?x/av*100:null});
 const rAx=rates=>{const m=Math.max(...rates.filter(v=>v!=null),.1)*2.2,st=[.1,.2,.25,.5,1,2,2.5,5,10,20,25,50].find(q=>m/q<=5)||50;return{st,mx:st*Math.ceil(m/st-1e-9)}};
