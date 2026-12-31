@@ -297,6 +297,8 @@ html.dark .k5 span{color:#aab3c2}html.dark .k5 b{color:#e6e9ef}html.dark .k5 sma
 </style>
 </head>
 <body>
+<style>.clra.inbar.ico{padding:0!important}.clra.ico{width:32px;min-width:0;padding:0!important;font-size:17px;line-height:1;text-align:center}.fbar:has(>.ico){gap:5px!important}.fbar:has(>.ico) .fg{padding-left:5px!important;padding-right:5px!important}.fbar:has(>.ico) .fgb{gap:4px}.fbar:has(>.ico) .chips{gap:3px}.fbar:has(>.ico) .chip{padding-left:5px!important;padding-right:5px!important}.fbar:has(>.ico) .vsep{margin-left:2px;margin-right:2px}</style>
+
 <div class="app">
  <div class="sidew"><aside class="side"><div class="brand"><b>HRM Tập đoàn TCG</b><span>Báo cáo Dữ liệu Nhân sự</span></div><nav class="nav" id="nav" aria-label="Hạng mục báo cáo"></nav><nav class="nav cfgnav" id="navcfg" aria-label="Cấu hình"></nav><div class="asof">Số liệu cập nhật đến ngày<b>15/12/2026</b></div></aside><div class="edgebox"><button class="edge" id="sbt" aria-label="Ẩn/hiện menu"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg></button></div></div>
  <div class="mcol"><div class="topb"><div id="ttl" role="heading" aria-level="1"></div><div class="zm" id="zm"><button data-z="-" aria-label="Thu nhỏ">−</button><span id="zv">100%</span><button data-z="+" aria-label="Phóng to">+</button><button data-z="fit" class="zfit">Vừa màn hình</button><i class="zsep"></i><button id="thb" class="zfit">☾ Nền tối</button></div></div><main class="main"><div id="vwrap"><div id="view" style="padding-top:4px"></div></div></main></div>
@@ -549,7 +551,7 @@ function pHC(){const sel1=selOf(S.u1),sel2=selOf(S.u2),L1=FL(scopeOf(sel1),S.q1)
  const c2=K4(kcard('Năm hiện tại (2026)',yv(L2,1)),kcard(pvK?`Kỳ trước (${pvK.l})`:'Kỳ trước',vOf(pvK)),kcard(`Kỳ lựa chọn (${cuK.l})`,vOf(cuK)),kcard(nxK?`Kỳ tiếp theo (${nxK.l})`:'Kỳ tiếp theo',vOf(nxK)));
  const crumb=()=>'';/* đã bỏ dòng xanh khoan sâu (31/12/2026); quay lại bằng bộ lọc */
  const alab=st=>{const pp=periods(st.type);return TY[st.type]+' '+pp[st.from].l+(st.from===st.to?'':'–'+pp[st.to].l)};
- const panel=(ti,filters,cards,title,cid,cr,lg)=>`<section class="panel"><div class="ph"><h2>${ti}</h2>${(()=>{const k=cid==='h21'?['u1','a','q1']:['u2','b','sb','sc','q2'],d=k.every(x=>isDef(S[x],DEF[x]()));return `<button class="clra" data-clrall="${cid}" ${d?'disabled':''}>Xóa tất cả lọc</button>`})()}</div><div class="fbar">${filters}</div>${cards}${cr}<h3 class="ct">${title}</h3>${lg}<div class="cv" style="height:340px"><canvas id="${cid}"></canvas></div></section>`;
+ const panel=(ti,filters,cards,title,cid,cr,lg)=>`<section class="panel"><div class="ph">${(()=>{const k=cid==='h21'?['u1','a','q1']:['u2','b','sb','sc','q2'],d=k.every(x=>isDef(S[x],DEF[x]()));return `<button class="clra" data-clrall="${cid}" ${d?'disabled':''}>Xóa tất cả lọc</button>`})()}</div><div class="fbar">${filters}</div>${cards}${cr}<h3 class="ct">${title}</h3>${lg}<div class="cv" style="height:340px"><canvas id="${cid}"></canvas></div></section>`;
 if(S.cu!=null&&!kids.includes(S.cu))S.cu=null;
  const cuL=S.cu!=null?FL(D.nodes[S.cu].ph,S.q2):L2,cuN=S.cu!=null?D.nodes[S.cu].n:nm2,cdRowsS=cdRows(cuL,k.e),cdH=cdHeight(D.cd.length)/* cao cố định theo tổng số chức danh, không đổi khi bấm/khoan sâu */;
  {const fr=o=>S.sc.k==='d'?o.d:S.sc.k==='c'?o.v:S.sc.k==='x'?o.v-o.d:(o.d?pc(o.v,o.d):(o.v?1e9:-1));cdRowsS.sort((p,q)=>(S.sc.o==='desc'?fr(q)-fr(p):fr(p)-fr(q))||p.c-q.c)}
@@ -660,7 +662,7 @@ function pBD(){const sel3=selOf(S.u3),sel4=selOf(S.u4),L3=FL(scopeOf(sel3),S.q3)
  const c4=K4(kcard2('Năm hiện tại (2026)',chg(L4,PY[1]),'2025','2026'),kcard2(pv?`Kỳ trước (${pv.l})`:'Kỳ trước',pv?chg(L4,pv):null,pv?pl(S.d.type,ci-1):'',pv?pv.l:''),kcard2(`Kỳ lựa chọn (${cu.l})`,chg(L4,cu),pl(S.d.type,ci),cu.l),kcard2(nx?`Kỳ tiếp theo (${nx.l})`:'Kỳ tiếp theo',nx?chg(L4,nx):null,nx?cu.l:'',nx?nx.l:''));
  const crumb=()=>'';/* đã bỏ dòng xanh khoan sâu (31/12/2026); quay lại bằng bộ lọc */
  const alab=st=>{const pp=periods(st.type);return TY[st.type]+' '+pp[st.from].l+(st.from===st.to?'':'–'+pp[st.to].l)};
- const panel=(ti,filters,cards,title,cid,cr,lg)=>{const kk=CLR[cid],d=[kk[0],kk[1],QK[cid]].every(x=>isDef(S[x],DEF[x]()));return `<section class="panel"><div class="ph"><h2>${ti}</h2><button class="clra" data-clrall="${cid}" ${d?'disabled':''}>Xóa tất cả lọc</button></div><div class="fbar">${filters}</div>${cards}${cr}<h3 class="ct">${title}</h3>${lg}<div class="cv" style="height:340px"><canvas id="${cid}"></canvas></div></section>`};
+ const panel=(ti,filters,cards,title,cid,cr,lg)=>{const kk=CLR[cid],d=[kk[0],kk[1],QK[cid]].every(x=>isDef(S[x],DEF[x]()));return `<section class="panel"><div class="ph"><button class="clra" data-clrall="${cid}" ${d?'disabled':''}>Xóa tất cả lọc</button></div><div class="fbar">${filters}</div>${cards}${cr}<h3 class="ct">${title}</h3>${lg}<div class="cv" style="height:340px"><canvas id="${cid}"></canvas></div></section>`};
  const wl=(t,p)=>p.l;if(!S.wf||S.wf.s<per[0].s||S.wf.e>per[per.length-1].e||periods(S.c.type).findIndex(q=>q.s===S.wf.s&&q.e===S.wf.e)<0){const q=per[per.length-1];S.wf={s:q.s,e:q.e,l:wl(S.c.type,q)}}const wp=S.wf,wi=periods(S.c.type).findIndex(q=>q.s===wp.s&&q.e===wp.e);
  const h23=panel('THEO THỜI GIAN',unitGrp('u3',true)+p3+qG('q3'),c3f(),t3,'h23',crumb('c',S.trC,alab(S.c),'Bấm vào cột để xem chi tiết bên phải'+(S.c.type==='M'?'':' · Bấm đúp để khoan sâu')),lgf4()).replace('<h3 class="ct">','<div class="g23"><div><h3 class="ct">').replace(/<\/section>$/,`</div><div><h3 class="ct">Biểu đồ 2.5: Chi tiết biến động của ${nm3} tại ${wp.l}</h3>${lgwf()}<div class="cv" style="height:340px"><canvas id="h23wf"></canvas></div></div></div></section>`);
  if(S.wu!=null&&!kids.includes(S.wu))S.wu=null;const wuN=S.wu!=null?D.nodes[S.wu].n:nm4,wuL=S.wu!=null?FL(D.nodes[S.wu].ph,S.q4):L4;
@@ -1051,7 +1053,7 @@ function pNV1(){
   const fK=fgroup('Kỳ',fld('Loại kỳ',`<select data-f="p51.type">${TYopt(A.type)}</select>`)+fld('Từ',`<select data-f="p51.from">${PEopt(pa,A.from)}</select>`)+fld('Đến',`<select data-f="p51.to">${PEopt(pa,A.to)}</select>`),'p51',isDef(A,DEF.p51()));
   const dis=['u51','p51','q51'].every(x=>isDef(S[x],DEF[x]()))?'disabled':'';
   const dt=lvDet(DET1,L,lm,wp,nm);
-  const h=`<h1>(5) Nghỉ việc</h1><section class="panel"><div class="ph"><h2>THEO THỜI GIAN</h2><button class="clra" data-clrall="h51" ${dis}>Xóa tất cả lọc</button></div>
+  const h=`<h1>(5) Nghỉ việc</h1><section class="panel"><div class="ph"><button class="clra" data-clrall="h51" ${dis}>Xóa tất cả lọc</button></div>
    <div class="fbar">${unitGrp('u51',true)+fK+qG5('q51')}</div>
    ${cards5(L,lm,A.type,A.to)}
    ${crumb5('a',S.tr51,alab(A),'Bấm vào cột để xem chi tiết kỳ'+(A.type==='M'?'':' · Bấm đúp để khoan sâu'))}
@@ -1076,7 +1078,7 @@ function pNV2(){
   const fS=fgroup('Sắp xếp',fld('Đơn vị',srtSel('s52',[['n','Nghỉ việc'],['r','Tỷ lệ (%)']])),'s52',isDef(S.s52,DEF.s52()));
   const dis=['u52','p52','q52','s52'].every(x=>isDef(S[x],DEF[x]()))?'disabled':'',sf=x=>kc?` (${x.l})`:'';
   const lg=lgS((kc?[[mix(C.bl,.58),'Nghỉ việc'+sf(kc)]]:[]).concat([[C.bl,'Nghỉ việc'+sf(k)]],kc?[[C.old,'% Tỷ lệ nghỉ việc'+sf(kc),2]]:[],[[C.or,'% Tỷ lệ nghỉ việc'+sf(k),1]]));
-  const h=`<section class="panel"><div class="ph"><h2>THEO ĐƠN VỊ</h2><button class="clra" data-clrall="h58" ${dis}>Xóa tất cả lọc</button></div>
+  const h=`<section class="panel"><div class="ph"><button class="clra" data-clrall="h58" ${dis}>Xóa tất cả lọc</button></div>
    <div class="fbar">${unitGrp('u52',false)+fK+qG5('q52')+fS}</div>
    ${crumb5('b',S.tr52,nm,'Bấm vào cột để xem chi tiết đơn vị'+(low?' · Cấp nhỏ nhất':' · Bấm đúp để khoan sâu'))}
    <div class="r5 r5a">${cell5(`Biểu đồ 5.8: Số lượng nghỉ việc và tỷ lệ nghỉ việc của ${nm} tại ${k.l}${kc?' so với '+kc.l:''}`,'h58',lg)}
@@ -1148,7 +1150,7 @@ function fitH(){const zf=Math.min(1,availW()/BASEW),av=viewH()/zf-10;
  const Ha=h(a,HMIN,HMAX),Hb=h(b,CDFLOOR,CDMAX);a.forEach(c=>c.style.height=Ha+'px');b.forEach(c=>c.style.height=Hb+'px')}
 function mvClr(root){root.querySelectorAll('section.panel').forEach(p=>{const ph=p.querySelector(':scope>.ph'),b=ph&&ph.querySelector('.clra'),fb=p.querySelector('.fbar');if(!b||!fb)return;
   /* Khung có tên: nút nằm cùng dòng tên khung, sát mép trên của hàng lọc đầu tiên. Khung không tên: nút ở cuối hàng lọc đầu tiên, căn phải (không tách dòng riêng) */
-  if(ph.querySelector('h2'))return;b.classList.add('inbar');fb.appendChild(b);fb.classList.add('hasclr');ph.remove()})}
+  if(ph.querySelector('h2'))return;b.classList.add('inbar');/* mục (2), (5): màn hẹp không đủ chỗ cho nút chữ thì dùng biểu tượng, để hàng lọc luôn một hàng */if(/^h[25]/.test(b.dataset.clrall)){b.title='Xóa tất cả lọc';b.setAttribute('aria-label','Xóa tất cả lọc');if(Math.max(BASEW,availW())<1300){b.textContent='↺';b.classList.add('ico')}}fb.appendChild(b);fb.classList.add('hasclr');ph.remove()})}
 function render(){charts.forEach(c=>c.destroy());charts.length=0;try{const z=curZ();window.$lz=z;window.$vh=viewH();Chart.defaults.devicePixelRatio=(window.devicePixelRatio||1)*Math.max(1,z)}catch(e){}const mnS=document.querySelector('.main'),st0=PGV===S.page?mnS.scrollTop:null;buildNav();let pg;const MSG={h:'<section class="panel"><b>Không hiển thị được hạng mục này.</b> Bấm F5 để tải lại trang.</section>'};try{pg=PAGES[S.page]()}catch(e){console.error(e);try{Object.keys(DEF).forEach(k=>{S[k]=DEF[k]()});S.sp1=S.sp2=null;S.wf=null;S.cu=null;S.wu=null;S.trA=[];S.trB=[];S.trC=[];S.trD=[];S.tr51=[];S.tr52=[];S.w51=S.su52=null;pg=PAGES[S.page]()}catch(e2){console.error(e2);pg=MSG}}setView(pg.h);eqCardsObs();/* Chart.js đo khung theo cỡ SAU thu phóng: tạm bỏ thu phóng trong lúc vẽ để biểu đồ đúng cỡ ngay lần đầu, không phải vẽ lại (gây nháy) */const vz=$('#view');try{applyZoom()}catch(e){}vz.style.transform='none';try{fitH()}catch(e){console.error(e)}try{if(pg.i)pg.i()}catch(e){console.error(e)}cnt();try{applyZoom()}catch(e){vz.style.transform=''}if(st0!=null&&mnS.scrollTop!==st0)mnS.scrollTop=st0;giuChuot()}
 const m0=/#muc-(\d)/.exec(location.hash);if(m0&&+m0[1]>=1&&+m0[1]<=NAV.length)S.page=+m0[1]-1;
 window.addEventListener('hashchange',()=>{const m=/#muc-(\d)/.exec(location.hash),p=m?+m[1]-1:S.page;if(p>=0&&p<NAV.length&&p!==S.page){S.page=p;render()}});
